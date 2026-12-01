@@ -1,4 +1,4 @@
-name: github pages
+name: cloudflare workers
 
 on:
   push:
@@ -28,12 +28,10 @@ jobs:
         run: hugo --minify --gc
 
       - name: Deploy
-        uses: peaceiris/actions-gh-pages@v4
+        uses: cloudflare/wrangler-action@v3
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         # if: github.event_name == 'schedule'
         with:
-          deploy_key: ${{ secrets.ACTIONS_DEPLOY_KEY }}
-          external_repository: lateres/lateres.github.io
-          publish_branch: main
-          publish_dir: ./public
-          cname: lateres.fi
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy
