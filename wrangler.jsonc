@@ -1,6 +1,7 @@
 {
   "name": "lateres",
   "compatibility_date": "2026-11-01",
+  "preview_urls": true,
   "assets": {
     "directory": "./public",
     "not_found_handling": "404-page"

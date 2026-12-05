@@ -3,7 +3,7 @@ name: cloudflare workers
 on:
   push:
     branches:
-      - main
+      - "**"
   pull_request:
 # schedule:
 #  - cron: '0 22 31 12 *' # 00:00 Jan 1 in Finland (UTC+2)
@@ -36,3 +36,34 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           wranglerVersion: "4.170.0"
           command: deploy
+
+      # Branches other than main: upload a preview version without touching
+      # production. It is served at <alias>-lateres.<subdomain>.workers.dev
+      - name: Preview alias
+        id: alias
+        if: github.event_name == 'push' && github.ref != 'refs/heads/main'
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          # Aliases: lowercase letters, digits and dashes, starting with a letter
+          alias=$(echo "$BRANCH" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+//' | cut -c1-40 | sed -E 's/-+$//')
+          case "$alias" in [a-z]*) ;; *) alias="b-$alias" ;; esac
+          echo "alias=$alias" >> "$GITHUB_OUTPUT"
+
+      - name: Preview
+        id: preview
+        uses: cloudflare/wrangler-action@v3
+        if: github.event_name == 'push' && github.ref != 'refs/heads/main'
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4.170.0"
+          command: versions upload --preview-alias ${{ steps.alias.outputs.alias }}
+
+      - name: Preview URL summary
+        if: github.event_name == 'push' && github.ref != 'refs/heads/main'
+        env:
+          OUTPUT: ${{ steps.preview.outputs.command-output }}
+        run: |
+          echo "### Preview for \`${{ github.ref_name }}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "$OUTPUT" | grep -oE 'https://[^ ]+workers\.dev' | sort -u | sed 's/^/- /' >> "$GITHUB_STEP_SUMMARY"
