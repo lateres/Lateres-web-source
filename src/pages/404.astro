@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Logo from '../components/Logo.astro';
+---
+
+<BaseLayout title="Sivua ei löytynyt">
+  <section class="section lost">
+    <div class="wrap">
+      <Logo size={180} class="lost__logo" />
+      <p class="lost__code">404</p>
+      <h1>Eksyit maastoon</h1>
+      <p class="lead">Etsimääsi sivua ei löytynyt. Palaa kokoontumispaikalle ja suunnista uudelleen.</p>
+      <a class="btn btn--primary" href="/">Takaisin etusivulle <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .lost {
+    text-align: center;
+    min-height: 70vh;
+    display: grid;
+    place-items: center;
+  }
+  .lost .lead {
+    margin: 0 auto 28px;
+  }
+  .lost :global(.lost__logo) {
+    margin: 0 auto 8px;
+    animation: sway 3s ease-in-out infinite;
+  }
+  .lost__code {
+    margin: 0;
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 1.4rem;
+    letter-spacing: 0.4em;
+    color: var(--accent);
+  }
+  @keyframes sway {
+    50% {
+      transform: rotate(-8deg);
+    }
+  }
+</style>

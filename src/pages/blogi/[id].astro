@@ -1,0 +1,197 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Logo from '../../components/Logo.astro';
+import { getPosts, formatDateLong, excerpt, readingTime } from '../../lib/utils';
+
+export async function getStaticPaths() {
+  const all = await getPosts();
+  return all.map((p, i) => ({
+    params: { id: p.id },
+    // List is newest first: "newer" is the previous index
+    props: { p, newer: all[i - 1], older: all[i + 1] },
+  }));
+}
+
+const { p, newer, older } = Astro.props;
+const { Content } = await render(p);
+const d = p.data;
+---
+
+<BaseLayout title={d.title} description={d.summary ?? excerpt(p.body, 160)}>
+  <article>
+    <header class="post-header">
+      <div class="wrap wrap--narrow">
+        <a class="back-link" href="/blogi"><span aria-hidden="true">←</span> Blogi</a>
+        {
+          d.tags.length > 0 && (
+            <ul class="tags">
+              {d.tags.map((a) => (
+                <li class="chip">{a}</li>
+              ))}
+            </ul>
+          )
+        }
+        <h1>{d.title}</h1>
+        <p class="meta">
+          <time datetime={d.date.toISOString()}>{formatDateLong(d.date)}</time>
+          {d.author && <> · {d.author}</>} · {readingTime(p.body)} min lukuaika
+        </p>
+      </div>
+    </header>
+
+    {
+      d.image && (
+        <div class="wrap post-image">
+          <Image src={d.image} alt="" widths={[700, 1100, 1600]} sizes="(max-width: 1160px) 100vw, 1100px" loading="eager" fetchpriority="high" />
+        </div>
+      )
+    }
+
+    <div class="wrap wrap--narrow">
+      <div class="prose post-text">
+        <Content />
+      </div>
+      <div class="end-mark" aria-hidden="true">
+        <span></span>
+        <Logo size={44} decorative />
+        <span></span>
+      </div>
+    </div>
+  </article>
+
+  <nav class="wrap wrap--narrow post-nav" aria-label="Muut kirjoitukset">
+    {
+      older ? (
+        <a href={`/blogi/${older.id}`} class="post-nav__link">
+          <span class="post-nav__direction">← Edellinen</span>
+          <span class="post-nav__title">{older.data.title}</span>
+        </a>
+      ) : (
+        <span />
+      )
+    }
+    {
+      newer && (
+        <a href={`/blogi/${newer.id}`} class="post-nav__link post-nav__link--next">
+          <span class="post-nav__direction">Seuraava →</span>
+          <span class="post-nav__title">{newer.data.title}</span>
+        </a>
+      )
+    }
+  </nav>
+</BaseLayout>
+
+<style>
+  .post-header {
+    padding-block: clamp(40px, 7vw, 80px) 32px;
+  }
+  .back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    font-family: var(--font-head);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 16px;
+    padding: 0;
+    list-style: none;
+  }
+  .post-header h1 {
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    margin-bottom: 16px;
+  }
+  .meta {
+    margin: 0;
+    color: var(--muted);
+  }
+  .post-image {
+    max-width: 1100px;
+    margin-bottom: 40px;
+  }
+  .post-image :global(img) {
+    width: 100%;
+    max-height: 640px;
+    object-fit: cover;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  .post-text {
+    font-size: 1.1rem;
+    line-height: 1.75;
+  }
+  .post-text > :global(p:first-child)::first-letter {
+    float: left;
+    margin: 6px 10px 0 0;
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 4.2rem;
+    line-height: 0.8;
+    color: var(--accent);
+  }
+  .end-mark {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 48px 0;
+  }
+  .end-mark span {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .post-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding-bottom: 80px;
+  }
+  .post-nav__link {
+    display: grid;
+    gap: 4px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 0.2s;
+  }
+  .post-nav__link:hover {
+    border-color: var(--accent);
+    color: inherit;
+  }
+  .post-nav__link--next {
+    text-align: right;
+  }
+  .post-nav__direction {
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .post-nav__title {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 1.35rem;
+    text-transform: uppercase;
+    line-height: 1.1;
+  }
+  @media (max-width: 560px) {
+    .post-nav {
+      grid-template-columns: 1fr;
+    }
+    .post-nav__link--next {
+      text-align: left;
+    }
+  }
+</style>

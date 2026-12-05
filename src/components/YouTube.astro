@@ -1,0 +1,78 @@
+---
+/*
+  YouTube embed that loads nothing from Google until the visitor consents.
+  The choice is remembered site-wide and can be withdrawn on /tietosuoja.
+*/
+interface Props {
+  video: string;
+  title?: string;
+}
+const { video, title = 'YouTube-video' } = Astro.props;
+// Accept watch?v=, youtu.be/ and /embed/ links alike
+const id = video.match(/(?:embed\/|v=|youtu\.be\/)([\w-]{6,})/)?.[1] ?? video;
+const src = `https://www.youtube-nocookie.com/embed/${id}`;
+---
+
+<div class="yt" data-yt-src={src} data-yt-title={title}>
+  <div class="yt__placeholder">
+    <svg viewBox="0 0 68 48" width="68" height="48" aria-hidden="true"><path d="M66.5 7.7A8.5 8.5 0 0 0 60.5 1.7C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4A8.5 8.5 0 0 0 1.5 7.7C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3Z" fill="#e00" /><path d="M27 34V14l18 10Z" fill="#fff" /></svg>
+    <p>Video ladataan YouTubesta vasta suostumuksellasi.</p>
+    <button type="button" class="btn btn--primary" data-yt-allow>Näytä video</button>
+    <p class="yt__small"><a href="/tietosuoja#youtube-videot">Lue tietosuojaselosteesta</a></p>
+  </div>
+</div>
+
+<script>
+  import { initYoutube } from '../lib/youtube';
+  initYoutube();
+</script>
+
+<style>
+  .yt {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--ink);
+    box-shadow: var(--shadow);
+  }
+  .yt :global(iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .yt__placeholder {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 12px;
+    padding: 20px;
+    text-align: center;
+    color: #f2f1ed;
+    background: radial-gradient(circle at 50% 40%, #2a2e35, #0a0b0d 75%);
+  }
+  .yt__placeholder p {
+    margin: 0;
+  }
+  @media (max-width: 520px) {
+    .yt__placeholder {
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+    .yt__placeholder svg {
+      width: 48px;
+      height: 34px;
+    }
+    .yt__small {
+      display: none;
+    }
+  }
+  .yt__small a {
+    color: rgb(242 241 237 / 0.75);
+    font-size: 0.85rem;
+  }
+</style>

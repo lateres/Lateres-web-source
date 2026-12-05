@@ -1,0 +1,87 @@
+---
+/* Two rows of patches scrolling in opposite directions (haalarimerkit). */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  images: { image: ImageMetadata; caption?: string }[];
+}
+const { images } = Astro.props;
+const rows = [images, [...images].reverse()];
+---
+
+<div class="patches">
+  {
+    rows.map((row, r) => (
+      <div class:list={['patches__row', { 'patches__row--reverse': r === 1 }]}>
+        <ul class="patches__track">
+          {[...row, ...row].map((k, i) => (
+            <li aria-hidden={i >= row.length || r === 1 ? 'true' : undefined}>
+              <Image src={k.image} alt={k.caption ?? ''} height={200} />
+              {k.caption && <span>{k.caption}</span>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .patches {
+    display: grid;
+    gap: 18px;
+    overflow: hidden;
+    padding-block: 8px;
+  }
+  .patches__row {
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  }
+  .patches__track {
+    display: flex;
+    gap: 20px;
+    width: max-content;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    animation: scroll 45s linear infinite;
+  }
+  .patches__row--reverse .patches__track {
+    animation-direction: reverse;
+  }
+  .patches__row:hover .patches__track {
+    animation-play-state: paused;
+  }
+  .patches li {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+  }
+  .patches img {
+    height: clamp(110px, 16vw, 180px);
+    width: auto;
+    transition: transform 0.3s;
+    filter: drop-shadow(0 6px 14px rgb(0 0 0 / 0.18));
+  }
+  .patches li:hover img {
+    transform: scale(1.06) rotate(-3deg);
+  }
+  .patches span {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  @keyframes scroll {
+    to {
+      transform: translateX(calc(-50% - 10px));
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .patches__row {
+      overflow-x: auto;
+    }
+    .patches__track {
+      animation: none;
+    }
+  }
+</style>

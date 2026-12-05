@@ -1,0 +1,251 @@
+---
+import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { getPosts, formatDate, excerpt, readingTime } from '../../lib/utils';
+
+const page = (await getEntry('blogPage', 'index'))!;
+const d = page.data;
+const posts = await getPosts();
+const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort((a, b) => a.localeCompare(b, 'fi'));
+const [latest, ...rest] = posts;
+---
+
+<BaseLayout title={d.title} description={d.subtitle} transparent={!!d.image}>
+  <PageHeader title={d.title} subtitle={d.subtitle} image={d.image} eyebrow="Lateres kirjoittaa" />
+
+  <section class="section section--tight">
+    <div class="wrap">
+      {
+        latest && (
+          <a class="featured" href={`/blogi/${latest.id}`}>
+            <div class="featured__image">
+              {latest.data.image && <Image src={latest.data.image} alt="" widths={[600, 1000, 1400]} sizes="(max-width: 860px) 100vw, 640px" />}
+            </div>
+            <div class="featured__text">
+              <span class="eyebrow">Uusin kirjoitus</span>
+              <h2>{latest.data.title}</h2>
+              <p class="meta">
+                <time datetime={latest.data.date.toISOString()}>{formatDate(latest.data.date)}</time>
+                {latest.data.author && <> · {latest.data.author}</>} · {readingTime(latest.body)} min
+              </p>
+              <p>{latest.data.summary ?? excerpt(latest.body, 260)}</p>
+              <span class="read-more">
+                Lue kirjoitus <span aria-hidden="true">→</span>
+              </span>
+            </div>
+          </a>
+        )
+      }
+
+      {
+        tags.length > 1 && (
+          <div class="filter" role="group" aria-label="Suodata aiheen mukaan">
+            <button type="button" class="chip" aria-pressed="true" data-tag="">
+              Kaikki
+            </button>
+            {tags.map((a) => (
+              <button type="button" class="chip" aria-pressed="false" data-tag={a}>
+                {a}
+              </button>
+            ))}
+          </div>
+        )
+      }
+
+      <ul class="posts">
+        {
+          rest.map((p) => (
+            <li data-tags={p.data.tags.join('|')}>
+              <a class="post-card card" href={`/blogi/${p.id}`}>
+                <div class="post-card__image">
+                  {p.data.image ? (
+                    <Image src={p.data.image} alt="" widths={[400, 700]} sizes="(max-width: 700px) 100vw, 360px" />
+                  ) : (
+                    <span class="post-card__empty" aria-hidden="true">
+                      {p.data.title.slice(0, 1)}
+                    </span>
+                  )}
+                  {p.data.tags[0] && <span class="post-card__tag">{p.data.tags[0]}</span>}
+                </div>
+                <div class="post-card__text">
+                  <p class="meta">
+                    <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time> · {readingTime(p.body)} min
+                  </p>
+                  <h3>{p.data.title}</h3>
+                  <p>{p.data.summary ?? excerpt(p.body, 140)}</p>
+                </div>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-tag]')];
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-tags]')];
+  buttons.forEach((n) =>
+    n.addEventListener('click', () => {
+      const tag = n.dataset.tag!;
+      buttons.forEach((m) => m.setAttribute('aria-pressed', String(m === n)));
+      cards.forEach((k) => (k.hidden = !!tag && !k.dataset.tags!.split('|').includes(tag)));
+    }),
+  );
+</script>
+
+<style>
+  .meta {
+    margin: 0 0 8px;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  .featured {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: clamp(24px, 4vw, 48px);
+    align-items: center;
+    margin-bottom: 56px;
+    color: inherit;
+    text-decoration: none;
+  }
+  .featured__image {
+    border-radius: var(--radius);
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    background: var(--surface-2);
+    box-shadow: var(--shadow);
+  }
+  .featured__image :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s;
+  }
+  .featured:hover .featured__image :global(img) {
+    transform: scale(1.04);
+  }
+  .featured h2 {
+    font-size: clamp(2rem, 4.5vw, 3.2rem);
+    transition: color 0.2s;
+  }
+  .featured:hover h2 {
+    color: var(--accent);
+  }
+  .featured p:not(.meta) {
+    color: var(--muted);
+  }
+  .read-more {
+    color: var(--accent);
+    font-family: var(--font-head);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  @media (max-width: 860px) {
+    .featured {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 28px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+  }
+  .filter button {
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.9rem;
+  }
+  .filter button:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .filter button[aria-pressed='true'] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .posts {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .posts li[hidden] {
+    display: none;
+  }
+  .post-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.25s, border-color 0.25s;
+  }
+  .post-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    color: inherit;
+  }
+  .post-card__image {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    background: var(--surface-2);
+    overflow: hidden;
+  }
+  .post-card__image :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .post-card__empty {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 5rem;
+    color: var(--border);
+    background:
+      repeating-linear-gradient(-45deg, transparent 0 14px, color-mix(in srgb, var(--accent) 7%, transparent) 14px 28px),
+      var(--surface-2);
+  }
+  .post-card__tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--gold);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .post-card__text {
+    padding: 20px 22px 24px;
+  }
+  .post-card h3 {
+    font-size: 1.6rem;
+    margin-bottom: 8px;
+  }
+  .post-card__text > p:last-child {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+</style>

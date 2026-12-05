@@ -1,0 +1,371 @@
+---
+import { Image } from 'astro:assets';
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Logo from '../components/Logo.astro';
+import Stats from '../components/Stats.astro';
+import Scroller from '../components/Scroller.astro';
+import Carousel from '../components/Carousel.astro';
+import YouTube from '../components/YouTube.astro';
+import { getActivities } from '../lib/utils';
+
+const page = (await getEntry('home', 'index'))!;
+const { Content } = await render(page);
+const d = page.data;
+const activities = await getActivities();
+---
+
+<BaseLayout title={d.title} transparent>
+  <section class="hero">
+    {d.image && <Image src={d.image} alt="" widths={[800, 1400, 2000]} sizes="100vw" class="hero__image" loading="eager" fetchpriority="high" />}
+    <div class="hero__shade"></div>
+    <div class="wrap hero__inner">
+      <Logo size={240} class="hero__logo" />
+      <div>
+        <p class="hero__eyebrow">{d.subtitle}</p>
+        <h1 class="hero__title">{d.title}</h1>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="/liity">Liity jäseneksi <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="/toiminta">Mitä teemme?</a>
+        </div>
+      </div>
+    </div>
+    <a class="hero__down" href="#welcome" aria-label="Vieritä alas">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+    </a>
+  </section>
+
+  <section class="section welcome" id="welcome">
+    <div class="wrap welcome__grid">
+      <div class="prose" data-reveal>
+        <span class="eyebrow">Meistä</span>
+        <Content />
+      </div>
+      <aside class="welcome__stats" data-reveal>
+        <Stats stats={d.stats} />
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap">
+      <div class="section-heading" data-reveal>
+        <span class="eyebrow">Toiminta</span>
+        <h2>Mitä Lateresissa tehdään</h2>
+      </div>
+      <Scroller label="Toimintamuodot">
+        {
+          activities.map((t) => (
+            <li class="activity-card">
+              <a href={`/toiminta/${t.id}`}>
+                <Image src={t.data.image} alt="" widths={[420, 720]} sizes="(max-width: 640px) 80vw, 360px" class="activity-card__image" />
+                <div class="activity-card__text">
+                  <h3>{t.data.title}</h3>
+                  {t.data.when && <p class="activity-card__when">{t.data.when}</p>}
+                  <p class="activity-card__summary">{t.data.summary}</p>
+                </div>
+              </a>
+            </li>
+          ))
+        }
+      </Scroller>
+      <p class="all-link"><a href="/toiminta">Kaikki toiminta <span aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+
+  {
+    d.carousel.length > 0 && (
+      <section class="section">
+        <div class="wrap" data-reveal>
+          <Carousel images={d.carousel} label="Kuvia toiminnasta" />
+        </div>
+      </section>
+    )
+  }
+
+  {
+    d.video && (
+      <section class="section section--tight">
+        <div class="wrap wrap--narrow" data-reveal>
+          {d.video_title && <h2 class="video-title">{d.video_title}</h2>}
+          <YouTube video={d.video} title={d.video_title} />
+        </div>
+      </section>
+    )
+  }
+
+  <section class="cta">
+    <div class="wrap cta__inner" data-reveal>
+      <Logo size={120} decorative class="cta__logo" />
+      <div>
+        <h2>Lähde mukaan toimintaan</h2>
+        <p>Jäseneksi voi liittyä sotilasarvosta, asepalveluksesta tai haalarin väristä riippumatta.</p>
+      </div>
+      <a class="btn btn--primary" href="/liity">Näin liityt <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    min-height: min(100svh, 860px);
+    display: flex;
+    align-items: center;
+    color: #fff;
+    background: var(--ink);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .hero__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    animation: slow-zoom 20s ease-out both;
+  }
+  .hero__shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(ellipse at 30% 50%, rgb(10 11 13 / 0.35), rgb(10 11 13 / 0.85) 75%),
+      linear-gradient(to top, rgb(10 11 13 / 0.9), transparent 40%);
+  }
+  .hero__inner {
+    display: flex;
+    align-items: center;
+    gap: clamp(24px, 5vw, 64px);
+    padding-block: 120px 100px;
+  }
+  .hero :global(.hero__logo) {
+    width: clamp(140px, 24vw, 280px);
+    height: auto;
+    flex-shrink: 0;
+    filter: drop-shadow(0 12px 40px rgb(0 0 0 / 0.6));
+    animation: logo-in 0.9s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  }
+  .hero__eyebrow {
+    margin: 0 0 8px;
+    color: var(--gold);
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: clamp(1.1rem, 2.4vw, 1.5rem);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .hero__title {
+    font-size: clamp(3.4rem, 11vw, 8rem);
+    line-height: 0.9;
+    margin: 0;
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+  .hero__down {
+    position: absolute;
+    left: 50%;
+    bottom: 24px;
+    translate: -50% 0;
+    color: rgb(255 255 255 / 0.7);
+    animation: bounce 2.2s ease-in-out infinite;
+  }
+  .hero__down svg {
+    width: 34px;
+    height: 34px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+  }
+  @keyframes slow-zoom {
+    from {
+      transform: scale(1.12);
+    }
+  }
+  @keyframes logo-in {
+    from {
+      opacity: 0;
+      transform: scale(0.7) rotate(-14deg);
+    }
+  }
+  @keyframes bounce {
+    50% {
+      transform: translateY(8px);
+    }
+  }
+  @media (max-width: 720px) {
+    .hero__inner {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .hero__actions {
+      justify-content: center;
+    }
+  }
+
+  /* ---------- Welcome ---------- */
+  .welcome__grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: clamp(32px, 6vw, 80px);
+    align-items: center;
+  }
+  .welcome__stats :global(.stats) {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  @media (max-width: 860px) {
+    .welcome__grid {
+      grid-template-columns: 1fr;
+    }
+    .welcome__stats :global(.stats) {
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+  }
+
+  /* ---------- Activity cards ---------- */
+  .section-heading {
+    margin-bottom: 28px;
+    padding-right: 120px;
+  }
+  .section-heading h2 {
+    margin: 0;
+  }
+  .activity-card {
+    width: min(340px, 80vw);
+  }
+  .activity-card a {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: 440px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    color: #fff;
+    text-decoration: none;
+    background: var(--ink);
+    isolation: isolate;
+  }
+  .activity-card a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to top, rgb(10 11 13 / 0.95) 20%, rgb(10 11 13 / 0.1) 70%);
+    transition: background 0.3s;
+  }
+  .activity-card :global(.activity-card__image) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    transition: transform 0.6s ease;
+  }
+  .activity-card a:hover :global(.activity-card__image) {
+    transform: scale(1.07);
+  }
+  .activity-card__text {
+    padding: 24px;
+  }
+  .activity-card h3 {
+    font-size: 2rem;
+    margin: 0 0 4px;
+  }
+  .activity-card__when {
+    margin: 0 0 10px;
+    color: var(--gold);
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .activity-card__summary {
+    margin: 0;
+    font-size: 0.95rem;
+    color: rgb(255 255 255 / 0.8);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .all-link {
+    margin: 24px 0 0;
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  @media (max-width: 640px) {
+    .section-heading {
+      padding-right: 0;
+    }
+  }
+
+  .video-title {
+    text-align: center;
+  }
+
+  /* ---------- Call to action ---------- */
+  .cta {
+    /* Fixed brand red in both themes so the band keeps its punch */
+    --cta-red: #c8102e;
+    background: var(--cta-red);
+    color: #fff;
+    padding-block: 48px;
+    overflow: hidden;
+  }
+  .cta__inner {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+  .cta h2 {
+    margin: 0 0 4px;
+  }
+  .cta p {
+    margin: 0;
+    opacity: 0.9;
+  }
+  .cta .btn {
+    margin-left: auto;
+    flex-shrink: 0;
+    background: #fff;
+    color: var(--cta-red);
+  }
+  .cta .btn:hover {
+    background: var(--ink);
+    color: #fff;
+  }
+  .cta :global(.cta__logo) {
+    flex-shrink: 0;
+    animation: spin 40s linear infinite;
+  }
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @media (max-width: 760px) {
+    .cta__inner {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .cta .btn {
+      margin-left: 0;
+    }
+    .cta :global(.cta__logo) {
+      width: 80px;
+      height: 80px;
+    }
+  }
+</style>

@@ -1,0 +1,212 @@
+---
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+
+const page = (await getEntry('board', 'index'))!;
+const d = page.data;
+const leaders = d.board.filter((h) => h.leader);
+const others = d.board.filter((h) => !h.leader);
+---
+
+<BaseLayout title={d.title} description={d.subtitle} transparent={!!d.image}>
+  <PageHeader title={d.title} subtitle={d.subtitle} image={d.image} eyebrow="Yhdistyksen hallitus" />
+
+  <section class="section">
+    <div class="wrap">
+      <ul class="leaders">
+        {
+          leaders.map((h) => (
+            <li class="person person--leader" data-reveal>
+              <span class="person__role">{h.role}</span>
+              <span class="person__name">{h.name}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <ul class="members">
+        {
+          others.map((h) => (
+            <li class="person">
+              <span class="person__role">{h.role}</span>
+              <span class="person__name">{h.name}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  {
+    d.sections.length > 0 && (
+      <section class="section section--alt">
+        <div class="wrap">
+          <span class="eyebrow">Jaokset</span>
+          <h2>{d.sections_title}</h2>
+          <div class="sections">
+            {d.sections.map((j) => (
+              <article class="section-card card">
+                <h3>{j.name}</h3>
+                {j.lead && (
+                  <p class="section-card__lead">
+                    <span class="role-label">{j.lead.role}</span>
+                    <strong>{j.lead.name}</strong>
+                  </p>
+                )}
+                {j.roles.length > 0 && (
+                  <dl class="section-card__roles">
+                    {j.roles.map((t) => (
+                      <div>
+                        <dt class="role-label">{t.role}</dt>
+                        <dd>{t.name}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+                {j.group && (
+                  <div class="section-card__group">
+                    <span class="role-label">{j.group.title}</span>
+                    <ul>
+                      {j.group.names.map((n) => (
+                        <li>{n}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .leaders,
+  .members {
+    display: grid;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .leaders {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    margin-bottom: 16px;
+  }
+  /* 3 per row on desktop, 2 on tablets, 1 on phones */
+  .members {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  }
+  .person {
+    display: grid;
+    align-content: start;
+    gap: 4px;
+    min-width: 0;
+    padding: 20px 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .person:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .person__role {
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+  }
+  .person__name {
+    font-size: 1.15rem;
+    font-weight: 650;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+  .person--leader {
+    padding: 28px;
+    background: var(--ink);
+    color: var(--on-ink);
+    border: 0;
+    border-left: 5px solid var(--accent);
+  }
+  /* In dark mode the page is already near-black, so lift the leader cards */
+  :global([data-theme='dark']) .person--leader {
+    background: var(--surface-2);
+    color: var(--text);
+  }
+  .person--leader .person__role {
+    color: var(--gold);
+  }
+  .person--leader .person__name {
+    font-family: var(--font-head);
+    font-size: 2.2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 1.05;
+  }
+
+  @media (max-width: 640px) {
+    .person {
+      padding: 16px 18px;
+    }
+    .person--leader {
+      padding: 22px;
+    }
+    .person--leader .person__name {
+      font-size: 1.9rem;
+    }
+  }
+
+  .sections {
+    columns: 2 380px;
+    column-gap: 20px;
+    margin-top: 28px;
+  }
+  .section-card {
+    break-inside: avoid;
+    display: grid;
+    gap: 14px;
+    margin-bottom: 20px;
+    padding: 24px;
+  }
+  .section-card h3 {
+    margin: 0;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--accent);
+  }
+  .role-label {
+    display: block;
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .section-card__lead {
+    margin: 0;
+  }
+  .section-card__roles {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+  }
+  .section-card__roles dd {
+    margin: 0;
+  }
+  .section-card__group ul {
+    columns: 2;
+    column-gap: 20px;
+    margin: 4px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .section-card__group li {
+    break-inside: avoid;
+  }
+</style>

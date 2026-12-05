@@ -1,0 +1,162 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  images: { image: ImageMetadata; caption?: string }[];
+  label?: string;
+}
+const { images, label = 'Kuvagalleria' } = Astro.props;
+---
+
+<div class="carousel" data-carousel role="region" aria-roledescription="karuselli" aria-label={label}>
+  <div class="carousel__viewport" data-viewport tabindex="0">
+    {
+      images.map((k, i) => (
+        <figure class="carousel__slide" aria-label={`${i + 1} / ${images.length}`}>
+          <Image src={k.image} alt={k.caption ?? ''} widths={[640, 1100, 1600]} sizes="(max-width: 1160px) 100vw, 1100px" />
+          {k.caption && <figcaption>{k.caption}</figcaption>}
+        </figure>
+      ))
+    }
+  </div>
+  <button class="carousel__button carousel__button--prev" type="button" data-prev aria-label="Edellinen kuva">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+  </button>
+  <button class="carousel__button carousel__button--next" type="button" data-next aria-label="Seuraava kuva">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+  </button>
+  <div class="carousel__dots" data-dots>
+    {images.map((_, i) => <button type="button" aria-label={`Kuva ${i + 1}`} data-dot={i} />)}
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((k) => {
+    const viewport = k.querySelector<HTMLElement>('[data-viewport]')!;
+    const slides = [...viewport.children] as HTMLElement[];
+    const dots = [...k.querySelectorAll<HTMLButtonElement>('[data-dot]')];
+    let current = 0;
+    const goTo = (i: number) => {
+      current = (i + slides.length) % slides.length;
+      viewport.scrollTo({ left: slides[current].offsetLeft, behavior: 'smooth' });
+    };
+    const markCurrent = () => {
+      current = Math.round(viewport.scrollLeft / viewport.clientWidth);
+      dots.forEach((p, i) => p.toggleAttribute('aria-current', i === current));
+    };
+    viewport.addEventListener('scroll', () => requestAnimationFrame(markCurrent), { passive: true });
+    markCurrent();
+    k.querySelector('[data-prev]')!.addEventListener('click', () => goTo(current - 1));
+    k.querySelector('[data-next]')!.addEventListener('click', () => goTo(current + 1));
+    dots.forEach((p, i) => p.addEventListener('click', () => goTo(i)));
+    viewport.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') goTo(current - 1);
+      if (e.key === 'ArrowRight') goTo(current + 1);
+    });
+
+    // Autoplay, paused on hover/focus and when the user prefers less motion
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      let paused = false;
+      k.addEventListener('pointerenter', () => (paused = true));
+      k.addEventListener('pointerleave', () => (paused = false));
+      k.addEventListener('focusin', () => (paused = true));
+      k.addEventListener('focusout', () => (paused = false));
+      setInterval(() => !paused && !document.hidden && goTo(current + 1), 6000);
+    }
+  });
+</script>
+
+<style>
+  .carousel {
+    position: relative;
+  }
+  .carousel__viewport {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    background: var(--ink);
+  }
+  .carousel__viewport::-webkit-scrollbar {
+    display: none;
+  }
+  .carousel__slide {
+    flex: 0 0 100%;
+    margin: 0;
+    scroll-snap-align: start;
+    position: relative;
+  }
+  .carousel__slide img {
+    width: 100%;
+    height: clamp(260px, 52vw, 620px);
+    object-fit: cover;
+  }
+  .carousel__slide figcaption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 28px 20px 14px;
+    background: linear-gradient(transparent, rgb(0 0 0 / 0.7));
+    color: #fff;
+    font-size: 0.95rem;
+  }
+  .carousel__button {
+    position: absolute;
+    top: calc(50% - 22px);
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.75);
+    backdrop-filter: blur(6px);
+    color: #111;
+    cursor: pointer;
+    box-shadow: 0 2px 12px rgb(0 0 0 / 0.2);
+    transition: transform 0.2s, background 0.2s;
+  }
+  .carousel__button:hover {
+    background: #fff;
+    transform: scale(1.08);
+  }
+  .carousel__button svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .carousel__button--prev {
+    left: 12px;
+  }
+  .carousel__button--next {
+    right: 12px;
+  }
+  .carousel__dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .carousel__dots button {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: var(--border);
+    cursor: pointer;
+    transition: width 0.3s, background 0.3s;
+  }
+  .carousel__dots button[aria-current] {
+    width: 26px;
+    background: var(--accent);
+  }
+</style>

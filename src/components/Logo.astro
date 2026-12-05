@@ -1,0 +1,13 @@
+---
+import logo from '../assets/logo.svg';
+interface Props { size?: number; class?: string; decorative?: boolean }
+const { size = 48, class: className, decorative = false } = Astro.props;
+---
+<img
+  src={logo.src}
+  width={size}
+  height={size}
+  alt={decorative ? '' : 'Lateres ry:n logo'}
+  class:list={['logo', className]}
+  decoding="async"
+/>

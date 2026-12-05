@@ -1,0 +1,46 @@
+# Koko sivuston yhteiset asetukset: valikko, alatunniste ja yhteystiedot.
+
+name: Lateres ry
+full_name: Lappeenrannan Teekkarireserviläiset LaTeRes ry
+description: Lappeenrannan teekkarireserviläiset LaTeRes ry – opiskelijoiden maanpuolustusyhdistys Lappeenrannassa.
+
+# Yläpalkin valikko. Järjestys on sama kuin tässä.
+menu:
+  - name: Yhdistys
+    url: /yhdistys
+  - name: Toiminta
+    url: /toiminta
+  - name: Jäsenille
+    url: /jasenille
+  - name: Hallitus
+    url: /hallitus
+  - name: Blogi
+    url: /blogi
+  - name: International students
+    url: https://www.legioexterna.eu/home
+
+# Keltainen nappi yläpalkin oikeassa reunassa (näkyy myös puhelimella).
+join_button:
+  name: Liity
+  url: /liity
+
+# Alatunnisteen teksti logon vieressä.
+footer: >-
+  Opiskelijain Reservinupseeripiirin (ORUP) ja sitä kautta Suomen Reserviupseeriliiton (RUL)
+  alainen yhdistys, jonka tarkoituksena on ylläpitää isänmaallista henkeä ja sotilastaitoja
+  Lappeenrantalaisten opiskelijoiden keskuudessa.
+
+# Alatunnisteen linkit.
+links:
+  - name: Instagram
+    url: https://www.instagram.com/lateres_ry/
+  - name: ORUP
+    url: https://www.rul.fi/orup/
+  - name: RUL
+    url: https://www.rul.fi/
+  - name: Tietosuoja
+    url: /tietosuoja
+
+instagram: https://www.instagram.com/lateres_ry/
+board_email: hallitus(at)lateres.fi
+secretary_email: sihteeri(at)lateres.fi

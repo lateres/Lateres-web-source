@@ -1,0 +1,138 @@
+---
+/*
+  Horizontal scroller with arrow buttons. Used for the activity cards on the
+  front page and the history timeline. Children are the items.
+*/
+interface Props {
+  label: string;
+  class?: string;
+}
+const { label, class: className } = Astro.props;
+---
+
+<div class:list={['scroller', className]} data-scroller>
+  <div class="scroller__buttons">
+    <button type="button" class="scroller__button" data-prev aria-label={`${label}: edellinen`}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+    </button>
+    <button type="button" class="scroller__button" data-next aria-label={`${label}: seuraava`}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+    </button>
+  </div>
+  <ul class="scroller__track" data-track role="list" aria-label={label} tabindex="0">
+    <slot />
+  </ul>
+  <div class="scroller__progress" aria-hidden="true"><span data-bar></span></div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-scroller]').forEach((r) => {
+    const track = r.querySelector<HTMLElement>('[data-track]')!;
+    const bar = r.querySelector<HTMLElement>('[data-bar]')!;
+    const prev = r.querySelector<HTMLButtonElement>('[data-prev]')!;
+    const next = r.querySelector<HTMLButtonElement>('[data-next]')!;
+    const step = () => {
+      const first = track.firstElementChild as HTMLElement | null;
+      return first ? first.offsetWidth + parseFloat(getComputedStyle(track).columnGap || '0') : track.clientWidth * 0.8;
+    };
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      const p = max > 0 ? track.scrollLeft / max : 1;
+      bar.style.width = `${Math.max(track.clientWidth / track.scrollWidth, 0.08) * 100}%`;
+      bar.style.marginLeft = `${p * (100 - parseFloat(bar.style.width))}%`;
+      prev.disabled = track.scrollLeft < 4;
+      next.disabled = track.scrollLeft > max - 4;
+      r.classList.toggle('scroller--fits', max <= 4);
+    };
+    prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+    next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+    track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+    addEventListener('resize', update);
+    update();
+  });
+</script>
+
+<style>
+  .scroller {
+    position: relative;
+  }
+  .scroller__buttons {
+    position: absolute;
+    right: 0;
+    top: -64px;
+    display: flex;
+    gap: 8px;
+  }
+  .scroller--fits .scroller__buttons,
+  .scroller--fits .scroller__progress {
+    display: none;
+  }
+  .scroller__button {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .scroller__button:hover:not(:disabled) {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+  }
+  .scroller__button:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  .scroller__button svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .scroller__track {
+    display: flex;
+    gap: 20px;
+    margin: 0;
+    padding: 4px 2px 24px;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 2px;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .scroller__track::-webkit-scrollbar {
+    display: none;
+  }
+  .scroller__track > :global(*) {
+    scroll-snap-align: start;
+    flex-shrink: 0;
+  }
+  .scroller__progress {
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .scroller__progress span {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+  @media (max-width: 640px) {
+    .scroller__buttons {
+      position: static;
+      justify-content: flex-end;
+      margin-bottom: 12px;
+    }
+  }
+</style>

@@ -1,0 +1,85 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+
+const page = (await getEntry('privacy', 'index'))!;
+const { Content } = await render(page);
+const d = page.data;
+---
+
+<BaseLayout title={d.title} description={d.subtitle} transparent={!!d.image}>
+  <PageHeader title={d.title} subtitle={d.subtitle} image={d.image} />
+
+  <section class="section">
+    <div class="wrap privacy">
+      <div class="prose policy"><Content /></div>
+
+      {
+        d.youtube_settings && (
+          <aside class="consent card" id="youtube-asetukset">
+            <h2>YouTube-videoiden suostumus</h2>
+            <p data-yt-when="granted" hidden>
+              Olet antanut suostumuksen YouTube-videoiden näyttämiseen tällä sivustolla.
+            </p>
+            <p data-yt-when="denied undecided" hidden>
+              Et ole antanut suostumusta. Videot näytetään paikanvaraajana, eikä selaimesi ota yhteyttä Googleen.
+            </p>
+            <button type="button" class="btn btn--ghost" data-yt-deny data-yt-when="granted" hidden>
+              Peruuta suostumus
+            </button>
+            <button type="button" class="btn btn--primary" data-yt-allow data-yt-when="denied undecided" hidden>
+              Salli YouTube-videot
+            </button>
+            <noscript>
+              <p>Suostumuksen hallinta vaatii JavaScriptin.</p>
+            </noscript>
+          </aside>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initYoutube } from '../lib/youtube';
+  initYoutube();
+</script>
+
+<style>
+  .privacy {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 48px;
+    align-items: start;
+  }
+  .policy :global(.md-section) {
+    scroll-margin-top: 100px;
+  }
+  .policy :global(h2) {
+    font-size: 1.7rem;
+    padding-top: 0.6em;
+    border-top: 1px solid var(--border);
+  }
+  .consent {
+    position: sticky;
+    top: 92px;
+    padding: 24px;
+    border-top: 4px solid var(--accent);
+  }
+  .consent h2 {
+    font-size: 1.5rem;
+  }
+  .consent p {
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+  @media (max-width: 900px) {
+    .privacy {
+      grid-template-columns: 1fr;
+    }
+    .consent {
+      position: static;
+    }
+  }
+</style>

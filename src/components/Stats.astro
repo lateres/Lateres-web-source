@@ -1,0 +1,75 @@
+---
+interface Props {
+  stats: { value: number; suffix?: string; label: string }[];
+}
+const { stats } = Astro.props;
+---
+
+<dl class="stats" data-stats>
+  {
+    stats.map((t) => (
+      <div class="stat">
+        <dt>{t.label}</dt>
+        <dd>
+          <span data-value={t.value}>{t.value}</span>
+          {t.suffix}
+        </dd>
+      </div>
+    ))
+  }
+</dl>
+
+<script>
+  // Count up when the numbers scroll into view. Numbers are correct without JS.
+  document.querySelectorAll<HTMLElement>('[data-stats]').forEach((list) => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const numbers = [...list.querySelectorAll<HTMLElement>('[data-value]')];
+    const observer = new IntersectionObserver(([r]) => {
+      if (!r.isIntersecting) return;
+      observer.disconnect();
+      numbers.forEach((el) => {
+        const target = Number(el.dataset.value);
+        // Years should not count up from 0
+        const start = target > 1000 ? target - 60 : 0;
+        const t0 = performance.now();
+        const step = (t: number) => {
+          const p = Math.min((t - t0) / 1800, 1);
+          el.textContent = String(Math.round(start + (target - start) * (1 - Math.pow(1 - p, 3))));
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
+    }, { threshold: 0.4 });
+    observer.observe(list);
+  });
+</script>
+
+<style>
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0;
+    margin: 0;
+  }
+  .stat {
+    display: flex;
+    flex-direction: column-reverse;
+    padding: 8px 24px;
+    border-left: 3px solid var(--accent);
+  }
+  .stat dd {
+    margin: 0;
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: clamp(2.8rem, 6vw, 4rem);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat dt {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+</style>

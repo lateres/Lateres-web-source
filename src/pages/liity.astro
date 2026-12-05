@@ -1,0 +1,120 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Logo from '../components/Logo.astro';
+
+const page = (await getEntry('join', 'index'))!;
+const { Content } = await render(page);
+const d = page.data;
+---
+
+<BaseLayout title={d.title} description={d.subtitle} transparent={!!d.image}>
+  <PageHeader title={d.title} subtitle={d.subtitle} image={d.image} eyebrow="Jäsenyys">
+    <a class="btn btn--primary header-join" href={d.join_link} target="_blank" rel="noopener">
+      Liity tästä <span class="arrow" aria-hidden="true">→</span>
+    </a>
+  </PageHeader>
+
+  <section class="section section--alt">
+    <div class="wrap layout">
+      <div class="prose info">
+        <Content />
+      </div>
+
+      <aside class="price card">
+        <Logo size={84} class="price__logo" />
+        <p class="price__title">Jäsenmaksu</p>
+        <p class="price__amount">{d.membership_fee} €<span> / vuosi</span></p>
+        <p class="price__extra">+ {d.rul_plus} € RUL PLUS (vapaaehtoinen, vaaditaan toiminnallisissa ammunnoissa)</p>
+        <div class="price__reminder">
+          <strong>Muista!</strong>
+          {d.reminder}
+        </div>
+        <a class="btn btn--primary price__button" href={d.join_link} target="_blank" rel="noopener">
+          Täytä jäsenhakemus <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .header-join {
+    margin-top: 24px;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: clamp(32px, 5vw, 64px);
+    align-items: start;
+  }
+  .info :global(.md-section) {
+    padding-bottom: 8px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+  }
+  .info :global(.md-section:last-child) {
+    border-bottom: 0;
+  }
+  .info :global(.md-section h2) {
+    font-size: 1.9rem;
+  }
+
+  .price {
+    position: sticky;
+    top: 92px;
+    padding: 32px 28px;
+    border-top: 5px solid var(--accent);
+  }
+  .price :global(.price__logo) {
+    margin-bottom: 12px;
+  }
+  .price__title {
+    margin: 0;
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .price__amount {
+    margin: 0;
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 4.2rem;
+    line-height: 1;
+  }
+  .price__amount span {
+    font-size: 1.2rem;
+    color: var(--muted);
+  }
+  .price__extra {
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  .price__reminder {
+    margin: 20px 0;
+    padding: 14px 16px;
+    border-left: 4px solid var(--gold);
+    background: color-mix(in srgb, var(--gold) 14%, var(--surface));
+    border-radius: 0 8px 8px 0;
+    font-size: 0.95rem;
+  }
+  .price__reminder strong {
+    display: block;
+  }
+  .price__button {
+    width: 100%;
+    justify-content: center;
+  }
+  @media (max-width: 900px) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+    .price {
+      position: static;
+      order: -1;
+    }
+  }
+</style>

@@ -1,0 +1,87 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+
+const page = (await getEntry('members', 'index'))!;
+const { Content } = await render(page);
+const d = page.data;
+---
+
+<BaseLayout title={d.title} description={d.subtitle} transparent={!!d.image}>
+  <PageHeader title={d.title} subtitle={d.subtitle} image={d.image} eyebrow="Ohjeet">
+    {
+      d.quick_links.length > 0 && (
+        <ul class="quick-links">
+          {d.quick_links.map((l) => (
+            <li>
+              <a href={l.url} target="_blank" rel="noopener">
+                {l.name} <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </PageHeader>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="prose guide">
+        <Content />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .quick-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .quick-links a {
+    display: inline-flex;
+    gap: 6px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: var(--shadow);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .quick-links a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* Each "## heading" becomes its own card */
+  .guide {
+    max-width: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+    gap: 20px;
+  }
+  .guide :global(.md-section) {
+    position: relative;
+    padding: 28px 28px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .guide :global(.md-section:hover) {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .guide :global(.md-section h2) {
+    font-size: 1.7rem;
+  }
+</style>

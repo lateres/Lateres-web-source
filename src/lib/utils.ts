@@ -1,0 +1,42 @@
+import { getCollection, getEntry } from 'astro:content';
+
+export async function getSettings() {
+  const settings = await getEntry('settings', 'settings');
+  if (!settings) throw new Error('File content/settings.yaml is missing');
+  return settings.data;
+}
+
+export const formatDate = (d: Date) =>
+  d.toLocaleDateString('fi-FI', { day: 'numeric', month: 'numeric', year: 'numeric' });
+
+export const formatDateLong = (d: Date) =>
+  d.toLocaleDateString('fi-FI', { day: 'numeric', month: 'long', year: 'numeric' });
+
+/** Plain-text excerpt from markdown, used when a post has no `summary`. */
+export function excerpt(md: string | undefined, max = 190) {
+  const text = (md ?? '')
+    .replace(/^#+ .*$/gm, '')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/[#*_>`\\-]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (text.length <= max) return text;
+  return text.slice(0, text.lastIndexOf(' ', max)).replace(/[,.;:]$/, '') + '…';
+}
+
+export const readingTime = (md: string | undefined) =>
+  Math.max(1, Math.round((md ?? '').split(/\s+/).length / 200));
+
+export async function getPosts() {
+  const all = await getCollection('blog', (p) => import.meta.env.DEV || !p.data.draft);
+  return all.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+}
+
+export async function getActivities() {
+  const all = await getCollection('activities');
+  return all.sort((a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title, 'fi'));
+}
+
+export const isExternal = (url: string) => /^https?:\/\//.test(url);

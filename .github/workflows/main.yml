@@ -15,17 +15,19 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
-      - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v3
+      - name: Setup Node
+        uses: actions/setup-node@v4
         with:
-          hugo-version: "0.76.5"
-          extended: true
+          node-version: 24
+          cache: npm
 
+      - name: Install
+        run: npm ci
+
+      # Fails with a clear message if a content file has a missing or wrong field
       - name: Build
-        run: hugo --minify --gc
+        run: npm run build
 
       - name: Deploy
         uses: cloudflare/wrangler-action@v3

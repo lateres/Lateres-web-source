@@ -1,0 +1,182 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Carousel from '../../components/Carousel.astro';
+import Patches from '../../components/Patches.astro';
+import RouteMap from '../../components/RouteMap.astro';
+import { getActivities } from '../../lib/utils';
+
+export async function getStaticPaths() {
+  const all = await getActivities();
+  return all.map((t, i) => ({
+    params: { id: t.id },
+    props: { t, next: all[(i + 1) % all.length] },
+  }));
+}
+
+const { t, next } = Astro.props;
+const { Content } = await render(t);
+const d = t.data;
+const maps = import.meta.glob<{ default: any }>('../../data/maps/*.json', { eager: true });
+const mapData = maps[`../../data/maps/${t.id}.json`]?.default;
+---
+
+<BaseLayout title={d.title} description={d.summary}>
+  <header class="activity-header">
+    <div class="wrap activity-header__grid">
+      <div class="activity-header__text">
+        <a class="back-link" href="/toiminta"><span aria-hidden="true">←</span> Toiminta</a>
+        <h1>{d.title}</h1>
+        <p class="lead">{d.summary}</p>
+        {
+          (d.when || d.where) && (
+            <ul class="activity-header__facts">
+              {d.when && (
+                <li>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+                  <span class="sr-only">Milloin:</span> {d.when}
+                </li>
+              )}
+              {d.where && (
+                <li>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
+                  <span class="sr-only">Missä:</span> {d.where}
+                </li>
+              )}
+            </ul>
+          )
+        }
+      </div>
+      <div class="activity-header__image">
+        <Image src={d.image} alt="" widths={[600, 1000, 1400]} sizes="(max-width: 860px) 100vw, 600px" loading="eager" fetchpriority="high" />
+      </div>
+    </div>
+  </header>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="prose"><Content /></div>
+    </div>
+  </section>
+
+  {d.map && mapData && <RouteMap data={mapData} title={d.map.title} />}
+
+  {
+    d.gallery.length > 0 && (
+      <section class="section section--alt section--tight">
+        <div class:list={[{ wrap: d.gallery_style === 'carousel' }]}>
+          {d.gallery_style === 'patches' ? <Patches images={d.gallery} /> : <Carousel images={d.gallery} label={`Kuvia: ${d.title}`} />}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    next && next.id !== t.id && (
+      <a class="next" href={`/toiminta/${next.id}`}>
+        <div class="wrap next__inner">
+          <span class="eyebrow">Seuraavaksi</span>
+          <span class="next__name">
+            {next.data.title} <span aria-hidden="true">→</span>
+          </span>
+        </div>
+      </a>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .activity-header {
+    padding-block: clamp(40px, 6vw, 80px);
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+  }
+  .activity-header__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(28px, 5vw, 64px);
+    align-items: center;
+  }
+  .back-link {
+    display: inline-block;
+    margin-bottom: 16px;
+    font-family: var(--font-head);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .activity-header h1 {
+    margin-bottom: 12px;
+  }
+  .activity-header__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+    font-weight: 550;
+  }
+  .activity-header__facts li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .activity-header__facts svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+  .activity-header__image {
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    rotate: 1.5deg;
+    transition: rotate 0.4s;
+  }
+  .activity-header__image:hover {
+    rotate: 0deg;
+  }
+  .activity-header__image :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  @media (max-width: 860px) {
+    .activity-header__grid {
+      grid-template-columns: 1fr;
+    }
+    .activity-header__image {
+      rotate: 0deg;
+    }
+  }
+
+  .next {
+    display: block;
+    background: var(--ink);
+    color: var(--on-ink);
+    text-decoration: none;
+    padding-block: 40px;
+  }
+  .next:hover {
+    color: var(--gold);
+  }
+  .next .eyebrow {
+    color: var(--gold);
+  }
+  .next__inner {
+    display: grid;
+  }
+  .next__name {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: clamp(2.2rem, 6vw, 3.6rem);
+    text-transform: uppercase;
+    line-height: 1;
+  }
+</style>
