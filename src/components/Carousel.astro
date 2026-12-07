@@ -10,22 +10,25 @@ const { images, label = 'Kuvagalleria' } = Astro.props;
 ---
 
 <div class="carousel" data-carousel role="region" aria-roledescription="karuselli" aria-label={label}>
-  <div class="carousel__viewport" data-viewport tabindex="0">
-    {
-      images.map((k, i) => (
-        <figure class="carousel__slide" aria-label={`${i + 1} / ${images.length}`}>
-          <Image src={k.image} alt={k.caption ?? ''} widths={[640, 1100, 1600]} sizes="(max-width: 1160px) 100vw, 1100px" />
-          {k.caption && <figcaption>{k.caption}</figcaption>}
-        </figure>
-      ))
-    }
+  <!-- Stage = only the images, so the buttons are centred on them and not on images + dots -->
+  <div class="carousel__stage">
+    <div class="carousel__viewport" data-viewport tabindex="0">
+      {
+        images.map((k, i) => (
+          <figure class="carousel__slide" aria-label={`${i + 1} / ${images.length}`}>
+            <Image src={k.image} alt={k.caption ?? ''} widths={[640, 1100, 1600]} sizes="(max-width: 1160px) 100vw, 1100px" />
+            {k.caption && <figcaption>{k.caption}</figcaption>}
+          </figure>
+        ))
+      }
+    </div>
+    <button class="carousel__button carousel__button--prev" type="button" data-prev aria-label="Edellinen kuva">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+    </button>
+    <button class="carousel__button carousel__button--next" type="button" data-next aria-label="Seuraava kuva">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+    </button>
   </div>
-  <button class="carousel__button carousel__button--prev" type="button" data-prev aria-label="Edellinen kuva">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
-  </button>
-  <button class="carousel__button carousel__button--next" type="button" data-next aria-label="Seuraava kuva">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
-  </button>
   <div class="carousel__dots" data-dots>
     {images.map((_, i) => <button type="button" aria-label={`Kuva ${i + 1}`} data-dot={i} />)}
   </div>
@@ -50,6 +53,16 @@ const { images, label = 'Kuvagalleria' } = Astro.props;
     k.querySelector('[data-prev]')!.addEventListener('click', () => goTo(current - 1));
     k.querySelector('[data-next]')!.addEventListener('click', () => goTo(current + 1));
     dots.forEach((p, i) => p.addEventListener('click', () => goTo(i)));
+
+    // Phones: the buttons are invisible, so tapping the left or right side of the image
+    // changes it instead. A swipe is not a tap, so swiping still works everywhere.
+    const phone = matchMedia('(max-width: 640px)');
+    viewport.addEventListener('click', (e) => {
+      if (!phone.matches) return;
+      const x = (e.clientX - viewport.getBoundingClientRect().left) / viewport.clientWidth;
+      if (x < 0.3) goTo(current - 1);
+      else if (x > 0.7) goTo(current + 1);
+    });
     viewport.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowLeft') goTo(current - 1);
       if (e.key === 'ArrowRight') goTo(current + 1);
@@ -68,7 +81,7 @@ const { images, label = 'Kuvagalleria' } = Astro.props;
 </script>
 
 <style>
-  .carousel {
+  .carousel__stage {
     position: relative;
   }
   .carousel__viewport {
@@ -112,7 +125,7 @@ const { images, label = 'Kuvagalleria' } = Astro.props;
     display: grid;
     place-items: center;
     border: 0;
-    border-radius: 50%;
+    border-radius: var(--radius-btn);
     background: rgb(255 255 255 / 0.75);
     backdrop-filter: blur(6px);
     color: #111;
@@ -138,6 +151,18 @@ const { images, label = 'Kuvagalleria' } = Astro.props;
   }
   .carousel__button--next {
     right: 12px;
+  }
+  /* Phones: the buttons are invisible and let taps through to the image, where tapping
+     the left or right side changes the image (see the script). They stay available for
+     screen readers and keyboards, and appear when focused with the keyboard. */
+  @media (max-width: 640px) {
+    .carousel__button {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .carousel__button:focus-visible {
+      opacity: 1;
+    }
   }
   .carousel__dots {
     display: flex;

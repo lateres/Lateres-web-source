@@ -2,7 +2,6 @@
 import { getEntry, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
-import Logo from '../components/Logo.astro';
 
 const page = (await getEntry('join', 'index'))!;
 const { Content } = await render(page);
@@ -10,11 +9,7 @@ const d = page.data;
 ---
 
 <BaseLayout title={d.title} description={d.subtitle} transparent={!!d.image}>
-  <PageHeader title={d.title} subtitle={d.subtitle} image={d.image} eyebrow="Jäsenyys">
-    <a class="btn btn--primary header-join" href={d.join_link} target="_blank" rel="noopener">
-      Liity tästä <span class="arrow" aria-hidden="true">→</span>
-    </a>
-  </PageHeader>
+  <PageHeader title={d.title} subtitle={d.subtitle} image={d.image} eyebrow="Jäsenyys" />
 
   <section class="section section--alt">
     <div class="wrap layout">
@@ -22,17 +17,23 @@ const d = page.data;
         <Content />
       </div>
 
-      <aside class="price card">
-        <Logo size={84} class="price__logo" />
-        <p class="price__title">Jäsenmaksu</p>
-        <p class="price__amount">{d.membership_fee} €<span> / vuosi</span></p>
-        <p class="price__extra">+ {d.rul_plus} € RUL PLUS (vapaaehtoinen, vaaditaan toiminnallisissa ammunnoissa)</p>
-        <div class="price__reminder">
-          <strong>Muista!</strong>
-          {d.reminder}
-        </div>
-        <a class="btn btn--primary price__button" href={d.join_link} target="_blank" rel="noopener">
-          Täytä jäsenhakemus <span class="arrow" aria-hidden="true">→</span>
+      <aside class="price">
+        <dl class="price__facts">
+          <div class="price__fact">
+            <dt>Jäsenmaksu</dt>
+            <dd><span class="price__amount">{d.membership_fee} €</span><br />vuodessa, maksetaan RUL:lle</dd>
+          </div>
+          <div class="price__fact">
+            <dt>RUL PLUS</dt>
+            <dd>+ {d.rul_plus} €, vapaaehtoinen, vaaditaan toiminnallisissa ammunnoissa</dd>
+          </div>
+          <div class="price__fact">
+            <dt>Muista</dt>
+            <dd><strong>{d.reminder}</strong></dd>
+          </div>
+        </dl>
+        <a class="btn btn--join price__button" href={d.join_link} target="_blank" rel="noopener">
+          Liity tästä <span class="arrow" aria-hidden="true">→</span>
         </a>
       </aside>
     </div>
@@ -40,10 +41,6 @@ const d = page.data;
 </BaseLayout>
 
 <style>
-  .header-join {
-    margin-top: 24px;
-  }
-
   .layout {
     display: grid;
     grid-template-columns: 1fr 380px;
@@ -62,51 +59,51 @@ const d = page.data;
     font-size: 1.9rem;
   }
 
+  /* Same style as the card on the old Hugo site */
   .price {
     position: sticky;
     top: 92px;
-    padding: 32px 28px;
-    border-top: 5px solid var(--accent);
+    display: grid;
+    gap: 16px;
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
   }
-  .price :global(.price__logo) {
-    margin-bottom: 12px;
-  }
-  .price__title {
+  .price__facts {
+    display: grid;
+    gap: 10px;
     margin: 0;
-    font-size: 0.8rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+  }
+  .price__fact {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 4px 12px;
+  }
+  .price__fact dt {
+    padding-top: 2px;
     color: var(--muted);
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .price__fact dd {
+    min-width: 0;
+    margin: 0;
   }
   .price__amount {
-    margin: 0;
-    font-family: var(--font-head);
+    font-size: 1.4rem;
     font-weight: 700;
-    font-size: 4.2rem;
-    line-height: 1;
-  }
-  .price__amount span {
-    font-size: 1.2rem;
-    color: var(--muted);
-  }
-  .price__extra {
-    color: var(--muted);
-    font-size: 0.92rem;
-  }
-  .price__reminder {
-    margin: 20px 0;
-    padding: 14px 16px;
-    border-left: 4px solid var(--gold);
-    background: color-mix(in srgb, var(--gold) 14%, var(--surface));
-    border-radius: 0 8px 8px 0;
-    font-size: 0.95rem;
-  }
-  .price__reminder strong {
-    display: block;
+    line-height: 1.2;
   }
   .price__button {
-    width: 100%;
-    justify-content: center;
+    display: flex;
+    margin-top: 4px;
+  }
+  @media (max-width: 520px) {
+    .price__fact {
+      grid-template-columns: 1fr;
+    }
   }
   @media (max-width: 900px) {
     .layout {

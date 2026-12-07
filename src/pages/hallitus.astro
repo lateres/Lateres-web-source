@@ -5,8 +5,8 @@ import PageHeader from '../components/PageHeader.astro';
 
 const page = (await getEntry('board', 'index'))!;
 const d = page.data;
-const leaders = d.board.filter((h) => h.leader);
-const others = d.board.filter((h) => !h.leader);
+// Leaders first, like in the old version
+const board = [...d.board.filter((h) => h.leader), ...d.board.filter((h) => !h.leader)];
 ---
 
 <BaseLayout title={d.title} description={d.subtitle} transparent={!!d.image}>
@@ -14,20 +14,10 @@ const others = d.board.filter((h) => !h.leader);
 
   <section class="section">
     <div class="wrap">
-      <ul class="leaders">
+      <ul class="board">
         {
-          leaders.map((h) => (
-            <li class="person person--leader" data-reveal>
-              <span class="person__role">{h.role}</span>
-              <span class="person__name">{h.name}</span>
-            </li>
-          ))
-        }
-      </ul>
-      <ul class="members">
-        {
-          others.map((h) => (
-            <li class="person">
+          board.map((h) => (
+            <li class:list={['person', { 'person--leader': h.leader }]}>
               <span class="person__role">{h.role}</span>
               <span class="person__name">{h.name}</span>
             </li>
@@ -83,83 +73,70 @@ const others = d.board.filter((h) => !h.leader);
 </BaseLayout>
 
 <style>
-  .leaders,
-  .members {
+  /* Six tracks: the leaders take half a row each, everyone else a third. */
+  .board {
     display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 16px;
-    margin: 0;
+    max-width: 900px;
+    margin: 0 auto;
     padding: 0;
     list-style: none;
   }
-  .leaders {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-    margin-bottom: 16px;
-  }
-  /* 3 per row on desktop, 2 on tablets, 1 on phones */
-  .members {
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
-  }
   .person {
+    grid-column: span 2;
     display: grid;
     align-content: start;
-    gap: 4px;
+    gap: 2px;
     min-width: 0;
     padding: 20px 22px;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    transition: border-color 0.2s, transform 0.2s;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
   }
   .person:hover {
     border-color: var(--accent);
-    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+  }
+  .person--leader {
+    grid-column: span 3;
+    border-width: 2px;
+    border-color: var(--text);
   }
   .person__role {
-    color: var(--accent);
+    color: var(--accent-strong);
     font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     overflow-wrap: anywhere;
   }
   .person__name {
-    font-size: 1.15rem;
-    font-weight: 650;
-    line-height: 1.3;
+    font-size: 1.1rem;
+    font-weight: 700;
     overflow-wrap: anywhere;
   }
-  .person--leader {
-    padding: 28px;
-    background: var(--ink);
-    color: var(--on-ink);
-    border: 0;
-    border-left: 5px solid var(--accent);
-  }
-  /* In dark mode the page is already near-black, so lift the leader cards */
-  :global([data-theme='dark']) .person--leader {
-    background: var(--surface-2);
-    color: var(--text);
-  }
-  .person--leader .person__role {
-    color: var(--gold);
-  }
   .person--leader .person__name {
-    font-family: var(--font-head);
-    font-size: 2.2rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    line-height: 1.05;
+    font-size: 1.4rem;
   }
 
-  @media (max-width: 640px) {
-    .person {
-      padding: 16px 18px;
-    }
+  @media (max-width: 720px) {
+    .person,
     .person--leader {
-      padding: 22px;
+      grid-column: span 3;
     }
-    .person--leader .person__name {
-      font-size: 1.9rem;
+  }
+  @media (max-width: 520px) {
+    .person,
+    .person--leader {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .person {
+      transition: none;
     }
   }
 

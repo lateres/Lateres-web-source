@@ -21,6 +21,7 @@
   --font-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-head: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
   --radius: 10px;
+  --radius-btn: 6px;
   --wrap: 1160px;
   --gutter: clamp(16px, 4vw, 32px);
   color-scheme: light;
@@ -46,6 +47,11 @@
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+/* Classes like .btn set display, which would otherwise override the hidden attribute */
+[hidden] {
+  display: none !important;
 }
 
 html {
@@ -165,7 +171,7 @@ p {
   gap: 10px;
   padding: 13px 26px;
   border: 2px solid transparent;
-  border-radius: 999px;
+  border-radius: var(--radius-btn);
   font-family: var(--font-head);
   font-weight: 700;
   font-size: 1.1rem;
@@ -200,6 +206,29 @@ p {
 }
 .btn:hover .arrow {
   transform: translateX(4px);
+}
+
+/* Join buttons: red, shape and font of the old site's liity card button */
+.btn--join {
+  justify-content: center;
+  gap: 12px;
+  padding: 14px 36px;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+.btn--join:hover,
+.btn--join:focus-visible {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  color: var(--on-accent);
+  transform: none;
+}
+.btn--join:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
 }
 
 /* ---------- Markdown prose ---------- */

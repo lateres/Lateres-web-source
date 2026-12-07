@@ -6,7 +6,7 @@ import Logo from '../components/Logo.astro';
 <BaseLayout title="Sivua ei löytynyt">
   <section class="section lost">
     <div class="wrap">
-      <Logo size={180} class="lost__logo" />
+      <Logo size={180} spinning class="lost__logo" />
       <p class="lost__code">404</p>
       <h1>Eksyit maastoon</h1>
       <p class="lead">Etsimääsi sivua ei löytynyt. Palaa kokoontumispaikalle ja suunnista uudelleen.</p>
@@ -25,9 +25,9 @@ import Logo from '../components/Logo.astro';
   .lost .lead {
     margin: 0 auto 28px;
   }
+  /* Only the gear spins; the animation is inside logo-gear-spin.svg */
   .lost :global(.lost__logo) {
     margin: 0 auto 8px;
-    animation: sway 3s ease-in-out infinite;
   }
   .lost__code {
     margin: 0;
@@ -36,10 +36,5 @@ import Logo from '../components/Logo.astro';
     font-size: 1.4rem;
     letter-spacing: 0.4em;
     color: var(--accent);
-  }
-  @keyframes sway {
-    50% {
-      transform: rotate(-8deg);
-    }
   }
 </style>

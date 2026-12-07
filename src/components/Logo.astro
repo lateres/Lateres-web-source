@@ -1,13 +1,42 @@
 ---
 import logo from '../assets/logo.svg';
-interface Props { size?: number; class?: string; decorative?: boolean }
-const { size = 48, class: className, decorative = false } = Astro.props;
+import logoGearSpin from '../assets/logo-gear-spin.svg';
+import logoGear from '../assets/logo-gear.svg';
+import logoFace from '../assets/logo-face.svg';
+/*
+  spinning: only the black gear turns continuously, the text and centre stay still.
+  layered:  the gear (.logo__gear) and the rest of the logo are two stacked images,
+            so the gear can be turned with CSS, e.g. on hover.
+*/
+interface Props { size?: number; class?: string; decorative?: boolean; spinning?: boolean; layered?: boolean }
+const { size = 48, class: className, decorative = false, spinning = false, layered = false } = Astro.props;
+const alt = decorative ? '' : 'Lateres ry:n logo';
 ---
-<img
-  src={logo.src}
-  width={size}
-  height={size}
-  alt={decorative ? '' : 'Lateres ry:n logo'}
-  class:list={['logo', className]}
-  decoding="async"
-/>
+{
+  layered ? (
+    <span class:list={['logo', 'logo--layered', className]} style={`width:${size}px;height:${size}px`} role={decorative ? undefined : 'img'} aria-label={decorative ? undefined : alt}>
+      <img src={logoGear.src} width={size} height={size} alt="" class="logo__gear" decoding="async" />
+      <img src={logoFace.src} width={size} height={size} alt="" decoding="async" />
+    </span>
+  ) : (
+    <img src={spinning ? logoGearSpin.src : logo.src} width={size} height={size} alt={alt} class:list={['logo', className]} decoding="async" />
+  )
+}
+
+<style>
+  .logo--layered {
+    position: relative;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .logo--layered img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  /* The gear's centre in the SVG is at 511.6 / 1024.19 and 511.4 / 1023.89 */
+  .logo__gear {
+    transform-origin: 49.95% 49.95%;
+  }
+</style>

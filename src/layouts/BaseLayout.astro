@@ -47,7 +47,7 @@ const pageTitle = title === a.name ? a.full_name : `${title} – ${a.name}`;
     <header class:list={['topbar', { 'topbar--transparent': transparent }]} data-topbar>
       <div class="topbar__inner">
         <a class="brand" href="/" aria-label={`${a.name} – etusivu`}>
-          <Logo size={44} decorative />
+          <Logo size={44} decorative layered />
           <span class="brand__text">LaTeRes</span>
         </a>
 
@@ -75,7 +75,8 @@ const pageTitle = title === a.name ? a.full_name : `${title} – ${a.name}`;
             <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" /><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" /></svg>
             <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" /></svg>
           </button>
-          <a class="join-button" href={a.join_button.url} aria-current={isActive(a.join_button.url) ? 'page' : undefined}>{a.join_button.name}</a>
+          {/* Hidden on the page it links to (the liity page) */}
+          {!isActive(a.join_button.url) && <a class="join-button" href={a.join_button.url}>{a.join_button.name}</a>}
           <button class="icon-button menu-button" type="button" aria-controls="menu" aria-expanded="false" aria-label="Avaa valikko" data-menu-button>
             <span class="hamburger" aria-hidden="true"><span></span><span></span><span></span></span>
           </button>
@@ -228,11 +229,13 @@ const pageTitle = title === a.name ? a.full_name : `${title} – ${a.name}`;
   .brand:hover {
     color: inherit;
   }
-  .brand :global(.logo) {
-    transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+  /* On hover the gear turns by one tooth (12 teeth = 30°), so it ends up looking the same */
+  .brand :global(.logo__gear) {
+    transition: transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1);
   }
-  .brand:hover :global(.logo) {
-    transform: rotate(-8deg) scale(1.06);
+  .brand:hover :global(.logo__gear),
+  .brand:focus-visible :global(.logo__gear) {
+    transform: rotate(30deg);
   }
   .brand__text {
     font-family: var(--font-body);
@@ -278,13 +281,17 @@ const pageTitle = title === a.name ? a.full_name : `${title} – ${a.name}`;
     align-items: center;
     min-height: 44px;
     padding: 0 20px;
-    border-radius: 999px;
+    border-radius: var(--radius-btn);
     background: var(--gold);
     color: #111;
     font-weight: 700;
     font-size: 15px;
     text-decoration: none;
-    transition: transform 0.15s ease, filter 0.15s ease;
+    transition:
+      transform 0.15s ease,
+      filter 0.15s ease,
+      opacity 0.25s ease,
+      visibility 0.25s;
   }
   .join-button:hover {
     color: #111;
@@ -294,20 +301,31 @@ const pageTitle = title === a.name ? a.full_name : `${title} – ${a.name}`;
   .join-button:active {
     transform: translateY(0) scale(0.97);
   }
+  /* Mobile (where the menu icon is shown): only visible while the menu is open.
+     visibility also keeps it out of the tab order while hidden. */
+  @media (max-width: 900px) {
+    .topbar:not(.open) .join-button {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-4px);
+    }
+  }
   .icon-button {
     display: inline-grid;
     place-items: center;
     width: 44px;
     height: 44px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-btn);
     background: transparent;
     color: inherit;
     cursor: pointer;
-    transition: background-color 0.2s, transform 0.15s ease;
+    transition: opacity 0.2s, transform 0.15s ease;
   }
+  /* No box: just the icon, which fades slightly on hover */
   .icon-button:hover {
-    background: rgb(127 127 127 / 0.14);
+    opacity: 0.7;
   }
   .icon-button:active {
     transform: scale(0.9);
@@ -368,10 +386,6 @@ const pageTitle = title === a.name ? a.full_name : `${title} – ${a.name}`;
     top: 5px;
     transform: rotate(-45deg);
   }
-  .menu-button[aria-expanded='true'] {
-    background: rgb(127 127 127 / 0.14);
-  }
-
   @media (max-width: 900px) {
     .menu-button {
       display: inline-grid;
