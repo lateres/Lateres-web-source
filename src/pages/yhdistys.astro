@@ -9,7 +9,7 @@ const { Content } = await render(page);
 const d = page.data;
 ---
 
-<BaseLayout title={d.title} description={d.subtitle} transparent={!!d.image}>
+<BaseLayout title={d.title} description={d.subtitle} transparent={!!d.image} image={d.image}>
   <PageHeader title={d.title} subtitle={d.subtitle} image={d.image} eyebrow="Lateres ry" />
 
   <section class="section">
@@ -171,16 +171,23 @@ const d = page.data;
     opacity: 0.6;
   }
 
-  /* The red line fills and items rise in as you scroll (browsers that support it) */
+  /* The red line fills and items rise in as you scroll (browsers that support it).
+     Written as separate properties on purpose: with the `animation` shorthand, the
+     production CSS minifier merges animation-timeline into it ("animation: ... view()"),
+     which browsers do not support yet, so the effect only worked in `npm run dev`. */
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
       .timeline__fill {
-        animation: fill-line linear both;
+        animation-name: fill-line;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
         animation-timeline: view();
         animation-range: entry 40% exit 60%;
       }
       .timeline__item {
-        animation: rise linear both;
+        animation-name: rise;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
         animation-timeline: view();
         animation-range: entry 0% entry 60%;
       }

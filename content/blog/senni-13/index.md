@@ -18,4 +18,4 @@ Bastionin jälkeen palasimme vielä maneesiin katsomaan speksiä. Itse olin lava
 
 Kurssijuhla oli hienoin ja erikoisin palveluspäivä koko intin aikana. On hienoa kun kova kurssilla tehty työ palkitaan yhdellä tälläisellä viikonlopulla jossa vielä viimeisen kerran pääsee irrottelemaan kurssikaverien kanssa. Nyt jäljellä on enää Joha ja kurssi on taputeltu.
 
-![](senni_13_1.jpg)
+![Sinisellä valaistu juhlarakennus illalla, edessä juhlavieraita](senni_13_1.jpg)

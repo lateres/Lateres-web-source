@@ -20,6 +20,6 @@ Nyt viikonloppulomilla tulin pitkästä aikaa käymään äitini luona ja selail
 
 Nyt pitkän viikonlopun viettoon; maanantaina oikein HL laitettu ohjelmaan.
 
-![](image2.jpg)
+![Kirjoittaja maastomaalatuin kasvoin, kypärä päässä ja taisteluvarusteissa metsässä](image2.jpg)
 
-![](image3.jpg)
+![Valonheitin valaisee lumista aukeaa yöllä, kaukana kaksi hahmoa](image3.jpg)

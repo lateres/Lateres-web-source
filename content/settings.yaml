@@ -6,6 +6,8 @@ description: Lappeenrannan teekkarireserviläiset LaTeRes ry – opiskelijoiden 
 
 # Yläpalkin valikko. Järjestys on sama kuin tässä.
 menu:
+  - name: Etusivu
+    url: /
   - name: Yhdistys
     url: /yhdistys
   - name: Toiminta

@@ -28,12 +28,19 @@ välttämätön tekemäsi valinnan muistamiseksi.
 
 ## Palvelimen lokitiedot
 
-Sivustoa ylläpidetään GitHub Pages -palvelussa. Palvelun tarjoaja voi kerätä sivuston
-kävijöistä teknisiä lokitietoja, kuten IP-osoitteita, palvelun tietoturvan ja
-toimintavarmuuden ylläpitämiseksi. Käsittely tapahtuu GitHubin toimesta ja sen
-tietosuojakäytännön mukaisesti. Emme itse pääse näihin lokitietoihin.
+Sivustoa ylläpidetään Cloudflare Workers -palvelussa. Cloudflare käsittelee sivuston
+kävijöistä teknisiä tietoja, kuten IP-osoitteita ja selaimen tietoja, sivujen
+toimittamiseksi sekä palvelun tietoturvan ja toimintavarmuuden ylläpitämiseksi.
 
-Lisätietoja: [GitHubin tietosuojakäytäntö](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
+Cloudflare pyytää selainta lisäksi raportoimaan verkkovirheistä (Network Error
+Logging). Jos sivun lataaminen epäonnistuu, selaimesi voi lähettää Cloudflarelle
+virheraportin, jossa on muun muassa sivun osoite, virheen tyyppi ja IP-osoitteesi.
+Onnistuneista latauksista raportteja ei lähetetä.
+
+Käsittely tapahtuu Cloudflaren toimesta ja sen tietosuojakäytännön mukaisesti. Emme
+itse pääse näihin tietoihin.
+
+Lisätietoja: [Cloudflaren tietosuojakäytäntö](https://www.cloudflare.com/privacypolicy/)
 
 ## YouTube-videot
 
@@ -85,4 +92,4 @@ tietosuojavaltuutetun toimistolle
 ## Muutokset
 
 Tätä selostetta voidaan päivittää sivuston toiminnan muuttuessa. Seloste on
-päivitetty viimeksi 9.9.2026.
+päivitetty viimeksi 10.12.2026.

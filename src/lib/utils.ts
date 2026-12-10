@@ -14,12 +14,18 @@ export const formatDateLong = (d: Date) =>
 
 /** Plain-text excerpt from markdown, used when a post has no `summary`. */
 export function excerpt(md: string | undefined, max = 190) {
+  // Only Markdown syntax is removed. Hyphens inside text ("24-vuotias", "KH-kausi") are kept.
   const text = (md ?? '')
-    .replace(/^#+ .*$/gm, '')
-    .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
-    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/[#*_>`\\-]/g, '')
+    .replace(/^#+ .*$/gm, '') // headings
+    .replace(/^\s*(?:[-*_]\s*){3,}$/gm, '') // horizontal rules (---)
+    .replace(/^\s*(?:[-*+]|\d+\.)\s+/gm, '') // list markers
+    .replace(/^\s*>+\s?/gm, '') // blockquotes
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, '') // images
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1') // links -> their text
+    .replace(/<[^>]+>/g, ' ') // HTML tags
+    .replace(/\*+|`+/g, '') // **bold**, *italic*, `code`
+    .replace(/(^|[^\p{L}\p{N}])_+|_+(?=[^\p{L}\p{N}]|$)/gu, '$1') // _italic_ (not snake_case)
+    .replace(/\\(.)/g, '$1') // backslash escapes
     .replace(/\s+/g, ' ')
     .trim();
   if (text.length <= max) return text;

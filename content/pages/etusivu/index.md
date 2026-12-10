@@ -14,9 +14,13 @@ stats:
 # Kuvakaruselli. Kuvat ovat tässä samassa kansiossa.
 carousel:
   - image: kuva1.jpeg
+    alt: Lateresin jäseniä teekkarilakeissa ja haalareissa punaisen pakettiauton luona LUT-yliopiston edessä
   - image: kuva2.jpeg
+    alt: Maastopukuinen taistelija kypärä päässä ja rynnäkkökivääri kädessä panssariajoneuvon sisällä
   - image: kuva3.jpeg
+    alt: Jäseniä teekkarilakit päässä istumassa vanhan panssariajoneuvon päällä metsän reunassa
   - image: kuva4.jpg
+    alt: Lateresin jäsenten ryhmäkuva lumisessa metsässä
 
 # YouTube-video. Jätä tyhjäksi, jos videota ei haluta.
 video: https://www.youtube.com/embed/5fQ-Wp2oklQ

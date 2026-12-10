@@ -12,7 +12,7 @@ const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort((a, b) => a.lo
 const [latest, ...rest] = posts;
 ---
 
-<BaseLayout title={d.title} description={d.subtitle} transparent={!!d.image}>
+<BaseLayout title={d.title} description={d.subtitle} transparent={!!d.image} image={d.image}>
   <PageHeader title={d.title} subtitle={d.subtitle} image={d.image} eyebrow="Lateres kirjoittaa" />
 
   <section class="section section--tight">

@@ -22,7 +22,7 @@ const maps = import.meta.glob<{ default: any }>('../../data/maps/*.json', { eage
 const mapData = maps[`../../data/maps/${t.id}.json`]?.default;
 ---
 
-<BaseLayout title={d.title} description={d.summary}>
+<BaseLayout title={d.title} description={d.summary} image={d.image}>
   <header class="activity-header">
     <div class="wrap activity-header__grid">
       <div class="activity-header__text">

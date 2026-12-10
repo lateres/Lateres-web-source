@@ -8,8 +8,11 @@ where: "Vanha Skinnarilan koulu"
 gallery_style: carousel
 gallery:
   - image: Kuva1.jpg
+    alt: Airsoft-pelaaja maastopuvussa ja kasvosuojaimessa tähtää ovensuusta pimeään huoneeseen
   - image: Kuva2.jpg
+    alt: Kaksi airsoft-pelaajaa suojalaseissa ja kuulosuojaimissa etenee aseet valmiina sisätiloissa
   - image: Kuva3.jpeg
+    alt: Kaksi maastokuvioisiin pukeutunutta airsoft-pelaajaa tähtää käytävällä
 ---
 
 Lateres järjestää jäsenistölleen satunnaisesti airsoftia. Pelejä pyritään järjestämään ainakin parin

@@ -19,7 +19,7 @@ const { Content } = await render(p);
 const d = p.data;
 ---
 
-<BaseLayout title={d.title} description={d.summary ?? excerpt(p.body, 160)}>
+<BaseLayout title={d.title} description={d.summary ?? excerpt(p.body, 160)} image={d.image} type="article">
   <article>
     <header class="post-header">
       <div class="wrap wrap--narrow">

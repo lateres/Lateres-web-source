@@ -1,20 +1,40 @@
 ---
 import '../styles/global.css';
+import type { ImageMetadata } from 'astro';
+import { getEntry } from 'astro:content';
+import { getImage } from 'astro:assets';
 import Logo from '../components/Logo.astro';
 import { getSettings, isExternal } from '../lib/utils';
+import { INLINE_SCRIPT } from '../lib/inline-script.mjs';
 
 interface Props {
   title: string;
   description?: string;
   /** Header floats over the page hero (front page only). */
   transparent?: boolean;
+  /** Image shown when the page is shared on social media. Defaults to the front page photo. */
+  image?: ImageMetadata;
+  /** "article" for blog posts, otherwise "website". */
+  type?: 'website' | 'article';
+  /** Keep the page out of search engines and the sitemap (e.g. the 404 page). */
+  noindex?: boolean;
 }
 
-const { title, description, transparent = false } = Astro.props;
+const { title, description, transparent = false, image, type = 'website', noindex = false } = Astro.props;
 const a = await getSettings();
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const isActive = (url: string) => !isExternal(url) && url !== '/' && path.startsWith(url);
+// Clean address of this page, e.g. "/yhdistys" (the build reports "/yhdistys.html", "/index.html")
+const path = Astro.url.pathname.replace(/(\/index)?\.html$/, '').replace(/\/$/, '') || '/';
+// "/" only counts on the front page itself, otherwise every page would match it
+const isActive = (url: string) => !isExternal(url) && (url === '/' ? path === '/' : path.startsWith(url));
 const pageTitle = title === a.name ? a.full_name : `${title} – ${a.name}`;
+const pageDescription = description ?? a.description;
+
+// Search engines and social media: full address of this page and of its share image
+const canonical = new URL(path, Astro.site).href;
+const shareSource = image ?? (await getEntry('home', 'index'))?.data.image;
+// Cropped to 1200×630, the size social media link previews use
+const share = shareSource && (await getImage({ src: shareSource, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 80 }));
+const shareImage = share && new URL(share.src, Astro.site).href;
 ---
 
 <!doctype html>
@@ -23,23 +43,29 @@ const pageTitle = title === a.name ? a.full_name : `${title} – ${a.name}`;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
-    <meta name="description" content={description ?? a.description} />
+    <meta name="description" content={pageDescription} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="sitemap" href="/sitemap.xml" />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={a.name} />
+    <meta property="og:locale" content="fi_FI" />
     <meta property="og:title" content={pageTitle} />
-    <meta property="og:description" content={description ?? a.description} />
+    <meta property="og:description" content={pageDescription} />
+    {!noindex && <meta property="og:url" content={canonical} />}
+    {
+      shareImage && (
+        <>
+          <meta property="og:image" content={shareImage} />
+          <meta name="twitter:card" content="summary_large_image" />
+        </>
+      )
+    }
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32" />
     <link rel="apple-touch-icon" href="/favicon.png" />
     <meta name="theme-color" content="#111316" />
-    <script is:inline>
-      // Apply the saved or system theme before first paint to avoid a flash.
-      (function () {
-        var t = null;
-        try { t = localStorage.getItem('theme'); } catch (e) {}
-        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        document.documentElement.dataset.theme = t;
-        document.documentElement.classList.add('js');
-      })();
-    </script>
+    {/* Runs before first paint; its CSP hash is added in astro.config.mjs (see src/lib/inline-script.mjs) */}
+    <script is:inline set:html={INLINE_SCRIPT} />
   </head>
   <body>
     <a class="skip-link" href="#main-content">Siirry sisältöön</a>
@@ -71,12 +97,7 @@ const pageTitle = title === a.name ? a.full_name : `${title} – ${a.name}`;
         </nav>
 
         <div class="topbar__actions">
-          <button class="icon-button" type="button" data-theme-button aria-label="Vaihda vaalea tai tumma teema">
-            <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" /><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" /></svg>
-            <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" /></svg>
-          </button>
-          {/* Hidden on the page it links to (the liity page) */}
-          {!isActive(a.join_button.url) && <a class="join-button" href={a.join_button.url}>{a.join_button.name}</a>}
+          <a class="join-button" href={a.join_button.url} aria-current={isActive(a.join_button.url) ? 'page' : undefined}>{a.join_button.name}</a>
           <button class="icon-button menu-button" type="button" aria-controls="menu" aria-expanded="false" aria-label="Avaa valikko" data-menu-button>
             <span class="hamburger" aria-hidden="true"><span></span><span></span><span></span></span>
           </button>
@@ -126,24 +147,21 @@ const pageTitle = title === a.name ? a.full_name : `${title} – ${a.name}`;
     </footer>
 
     <script>
-      // Theme toggle
-      const root = document.documentElement;
-      document.querySelector('[data-theme-button]')?.addEventListener('click', () => {
-        const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-        root.dataset.theme = next;
-        try {
-          localStorage.setItem('theme', next);
-        } catch {}
-      });
-
       // Mobile menu
       const button = document.querySelector<HTMLButtonElement>('[data-menu-button]');
       const topbar = document.querySelector<HTMLElement>('[data-topbar]');
-      button?.addEventListener('click', () => {
-        const open = button.getAttribute('aria-expanded') === 'true';
-        button.setAttribute('aria-expanded', String(!open));
-        button.setAttribute('aria-label', open ? 'Avaa valikko' : 'Sulje valikko');
-        topbar?.classList.toggle('open', !open);
+      const setMenuOpen = (open: boolean) => {
+        button?.setAttribute('aria-expanded', String(open));
+        button?.setAttribute('aria-label', open ? 'Sulje valikko' : 'Avaa valikko');
+        topbar?.classList.toggle('open', open);
+      };
+      button?.addEventListener('click', () => setMenuOpen(button.getAttribute('aria-expanded') !== 'true'));
+      // Esc closes the menu and returns keyboard focus to the menu button
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && topbar?.classList.contains('open')) {
+          setMenuOpen(false);
+          button?.focus();
+        }
       });
 
       // Solid header once the page is scrolled
@@ -339,11 +357,6 @@ const pageTitle = title === a.name ? a.full_name : `${title} – ${a.name}`;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
-  :global([data-theme='light']) .sun,
-  :global([data-theme='dark']) .moon {
-    display: none;
-  }
-
   /* Hamburger that morphs into an X */
   .menu-button {
     display: none;
@@ -401,10 +414,11 @@ const pageTitle = title === a.name ? a.full_name : `${title} – ${a.name}`;
       background: var(--bg);
       color: var(--text);
       border-bottom: 1px solid var(--border);
+      /* Quick, and all items appear together (no one-by-one delay) */
       transition:
-        opacity 0.25s ease,
-        transform 0.25s ease,
-        visibility 0s linear 0.25s;
+        opacity 0.15s ease,
+        transform 0.15s ease,
+        visibility 0s linear 0.15s;
       --mark: var(--accent);
     }
     .topbar.open .menu {
@@ -412,8 +426,8 @@ const pageTitle = title === a.name ? a.full_name : `${title} – ${a.name}`;
       opacity: 1;
       transform: none;
       transition:
-        opacity 0.25s ease,
-        transform 0.25s ease;
+        opacity 0.15s ease,
+        transform 0.15s ease;
     }
     .menu ul {
       flex-direction: column;
@@ -421,23 +435,6 @@ const pageTitle = title === a.name ? a.full_name : `${title} – ${a.name}`;
       gap: 0;
       padding: 8px clamp(16px, 4vw, 40px) 20px;
     }
-    .menu li {
-      opacity: 0;
-      transform: translateY(-6px);
-      transition:
-        opacity 0.3s ease,
-        transform 0.3s ease;
-    }
-    .topbar.open .menu li {
-      opacity: 1;
-      transform: none;
-    }
-    .topbar.open .menu li:nth-child(2) { transition-delay: 0.03s; }
-    .topbar.open .menu li:nth-child(3) { transition-delay: 0.06s; }
-    .topbar.open .menu li:nth-child(4) { transition-delay: 0.09s; }
-    .topbar.open .menu li:nth-child(5) { transition-delay: 0.12s; }
-    .topbar.open .menu li:nth-child(6) { transition-delay: 0.15s; }
-    .topbar.open .menu li:nth-child(n + 7) { transition-delay: 0.18s; }
     .menu a {
       padding-block: 12px;
       border-bottom: 1px solid var(--border);
@@ -454,8 +451,7 @@ const pageTitle = title === a.name ? a.full_name : `${title} – ${a.name}`;
   }
   @media (prefers-reduced-motion: reduce) {
     .hamburger span,
-    .menu,
-    .menu li {
+    .menu {
       transition: none !important;
     }
   }

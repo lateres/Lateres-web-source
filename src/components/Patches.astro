@@ -4,7 +4,7 @@ import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
 interface Props {
-  images: { image: ImageMetadata; caption?: string }[];
+  images: { image: ImageMetadata; caption?: string; alt?: string }[];
 }
 const { images } = Astro.props;
 const rows = [images, [...images].reverse()];
@@ -17,7 +17,7 @@ const rows = [images, [...images].reverse()];
         <ul class="patches__track">
           {[...row, ...row].map((k, i) => (
             <li aria-hidden={i >= row.length || r === 1 ? 'true' : undefined}>
-              <Image src={k.image} alt={k.caption ?? ''} height={200} />
+              <Image src={k.image} alt={k.alt ?? k.caption ?? ''} height={200} />
               {k.caption && <span>{k.caption}</span>}
             </li>
           ))}

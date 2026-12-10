@@ -11,7 +11,7 @@ const d = page.data;
 const activities = await getActivities();
 ---
 
-<BaseLayout title={d.title} description={d.subtitle} transparent={!!d.image}>
+<BaseLayout title={d.title} description={d.subtitle} transparent={!!d.image} image={d.image}>
   <PageHeader title={d.title} subtitle={d.subtitle} image={d.image} eyebrow="Lateresin toiminta" />
 
   <section class="section section--tight">

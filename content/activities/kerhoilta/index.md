@@ -8,9 +8,13 @@ where: "Bunkkeri, Punkkerikatu 5"
 gallery_style: carousel
 gallery:
   - image: Bunu1.jpg
+    alt: Bunkkerin sisäänkäynti puukaiteineen lumisessa metsässä
   - image: bunu.JPG
+    alt: Bunkkerin puupaneloitu kerhohuone, jossa on pöytä, penkit ja seinillä karttoja
   - image: Bunu3.jpeg
+    alt: Bunkkerin betoniseinäinen huone, jossa on halkopino ja tulisija
   - image: Bunu4.jpg
+    alt: Jäseniä istumassa pöydän ääressä bunkkerin kerhohuoneessa
 
 # Reittikartta sivun lopussa: kartta seuraa reittiä yliopistolta Bunulle, kun sivua vieritetään alas.
 map:

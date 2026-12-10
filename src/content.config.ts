@@ -79,7 +79,7 @@ export const collections = {
         when: z.string().optional(),
         where: z.string().optional(),
         gallery_style: z.enum(['carousel', 'patches']).default('carousel'),
-        gallery: z.array(z.object({ image: image(ctx.image), caption: z.string().optional() })).default([]),
+        gallery: z.array(z.object({ image: image(ctx.image), caption: z.string().optional(), alt: z.string().optional() })).default([]),
         // Scroll-driven route map (data in src/data/maps/<folder name>.json, made with `npm run map`)
         map: z
           .object({
@@ -91,7 +91,7 @@ export const collections = {
 
   home: page('etusivu', (ctx) => ({
     stats: z.array(z.object({ value: z.number(), suffix: z.string().optional(), label: z.string() })).default([]),
-    carousel: z.array(z.object({ image: image(ctx.image), caption: z.string().optional() })).default([]),
+    carousel: z.array(z.object({ image: image(ctx.image), caption: z.string().optional(), alt: z.string().optional() })).default([]),
     video: z.string().optional(),
     video_title: z.string().optional(),
   })),

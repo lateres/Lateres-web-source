@@ -1,0 +1,10 @@
+# Security headers for every page and file, applied by Cloudflare.
+# The Content-Security-Policy for scripts and styles is added by Astro to each page
+# (see `security.csp` in astro.config.mjs). frame-ancestors only works as a header, so it is here.
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Content-Security-Policy: frame-ancestors 'self'
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()

@@ -16,4 +16,4 @@ Omassa tehtävässäni saan pienen ryhmän joka koostuu kokonaan oman saapumiser
 
 Tiistaina kolahtaa TJ 100 ja aurinko näyttäytyy ensimmäisen kerran. Vielä on omakin SA-tehtävä kokonaan perehtymättä ja monta harjoitusta edessä, joten loppuaika varmaan kuluu entistäkin nopeammin.
 
-![](senni_14_2.jpg)
+![Kirjoittaja maastopuvussa, lippalakissa ja kuulosuojaimissa metsässä](senni_14_2.jpg)

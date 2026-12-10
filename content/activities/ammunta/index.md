@@ -8,11 +8,17 @@ where: "Muukon ampumarata"
 gallery_style: carousel
 gallery:
   - image: Kuva3.jpeg
+    alt: Ampuja maastopuvussa ja kypärässä ampuu kiväärillä ampumaradalla
   - image: Kuva2.jpeg
+    alt: Ampuja ampuu kiväärillä polviasennosta katoksen alla ampumaradalla
   - image: Kuva1.jpg
+    alt: Ampuja maastopuvussa ja kuulosuojaimissa ampuu pistoolilla
   - image: Kuva.jpg
+    alt: Kaksi ammunnanjohtajaa seuraa ampujien suoritusta ampumaradalla
   - image: Kuva4.jpeg
+    alt: Ampuja suorittaa harjoitusta ampumaradalla, ja ammunnanjohtaja seuraa vieressä ajanottolaite kädessä
   - image: Kuva5.jpeg
+    alt: Ampujia ja toimihenkilöitä taulujen luona ulkoampumaradalla
 ---
 
 LaTeRes järjestää viikoittain ammuntoja sekä uusille että kokeneemmille ampujille. Järjestämämme ammunnat ovat kaikki [SRA](https://resul.fi/sra/) (sovellettu reserviläisammunta) pohjaisia. Järjestämme vuoroviikoin perusammuntoja, joissa keskitytään ammunnan perusteisiin, ja toiminnallisia ammuntoja, joissa ammuntaan otetaan mukaan liikettä. Toiminnallisiin ammuntoihin osallistujalta vaadimme [RUL PLUS](https://www.rul.fi/jasenille/rul-plus/) -jäsenyyden tai muun vastaavan ampumavakuutuksen. Ammunnat on yleensä räätälöity siten, että tehtävät harjoitteet vaihtelevat ampujan osaamistason mukaan.

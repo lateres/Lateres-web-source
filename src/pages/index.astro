@@ -15,7 +15,7 @@ const d = page.data;
 const activities = await getActivities();
 ---
 
-<BaseLayout title={d.title} transparent>
+<BaseLayout title={d.title} transparent image={d.image}>
   <section class="hero">
     {d.image && <Image src={d.image} alt="" widths={[800, 1400, 2000]} sizes="100vw" class="hero__image" loading="eager" fetchpriority="high" />}
     <div class="hero__shade"></div>
@@ -322,7 +322,7 @@ const activities = await getActivities();
 
   /* ---------- Call to action ---------- */
   .cta {
-    /* Fixed brand red in both themes so the band keeps its punch */
+    /* Fixed brand red so the band keeps its punch */
     --cta-red: #c8102e;
     background: var(--cta-red);
     color: #fff;
@@ -341,7 +341,7 @@ const activities = await getActivities();
     margin: 0;
     opacity: 0.9;
   }
-  /* Same join button, but fixed colours in both themes and a dark hover,
+  /* Same join button, but fixed colours and a dark hover,
      since a red hover would disappear into the red band */
   .cta .btn {
     margin-left: auto;

@@ -8,7 +8,7 @@ const { Content } = await render(page);
 const d = page.data;
 ---
 
-<BaseLayout title={d.title} description={d.subtitle} transparent={!!d.image}>
+<BaseLayout title={d.title} description={d.subtitle} transparent={!!d.image} image={d.image}>
   <PageHeader title={d.title} subtitle={d.subtitle} image={d.image} />
 
   <section class="section">

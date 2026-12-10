@@ -9,7 +9,7 @@ const d = page.data;
 const board = [...d.board.filter((h) => h.leader), ...d.board.filter((h) => !h.leader)];
 ---
 
-<BaseLayout title={d.title} description={d.subtitle} transparent={!!d.image}>
+<BaseLayout title={d.title} description={d.subtitle} transparent={!!d.image} image={d.image}>
   <PageHeader title={d.title} subtitle={d.subtitle} image={d.image} eyebrow="Yhdistyksen hallitus" />
 
   <section class="section">
