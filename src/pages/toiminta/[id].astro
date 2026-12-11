@@ -64,7 +64,7 @@ const mapData = maps[`../../data/maps/${t.id}.json`]?.default;
 
   {
     d.gallery.length > 0 && (
-      <section class="section section--alt section--tight">
+      <section class:list={['section section--tight', d.gallery_style === 'patches' ? 'patches-section' : 'section--alt']}>
         <div class:list={[{ wrap: d.gallery_style === 'carousel' }]}>
           {d.gallery_style === 'patches' ? <Patches images={d.gallery} /> : <Carousel images={d.gallery} label={`Kuvia: ${d.title}`} />}
         </div>
@@ -87,6 +87,10 @@ const mapData = maps[`../../data/maps/${t.id}.json`]?.default;
 </BaseLayout>
 
 <style>
+  /* Patches sit on the page background, straight after the text: no gap between the two */
+  .patches-section {
+    padding-top: 0;
+  }
   .activity-header {
     padding-block: clamp(40px, 6vw, 80px);
     background: var(--surface-2);

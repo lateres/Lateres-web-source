@@ -1,41 +1,118 @@
 ---
-/* Two rows of patches scrolling in opposite directions (haalarimerkit). */
-import { Image } from 'astro:assets';
+/* Two rows of patches scrolling in opposite directions (haalarimerkit).
+   Clicking a patch opens a larger version of it in a dialog. */
+import { Image, getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
 interface Props {
   images: { image: ImageMetadata; caption?: string; alt?: string }[];
 }
 const { images } = Astro.props;
-const rows = [images, [...images].reverse()];
+
+// Larger version for the dialog. Loaded only when a patch is opened.
+const items = await Promise.all(
+  images.map(async (k) => ({
+    ...k,
+    alt: k.alt ?? k.caption ?? '',
+    large: (await getImage({ src: k.image, height: Math.min(900, k.image.height) })).src,
+  })),
+);
+const rows = [items, [...items].reverse()];
 ---
 
-<div class="patches">
+<div class="patches" data-patches>
   {
     rows.map((row, r) => (
       <div class:list={['patches__row', { 'patches__row--reverse': r === 1 }]}>
         <ul class="patches__track">
-          {[...row, ...row].map((k, i) => (
-            <li aria-hidden={i >= row.length || r === 1 ? 'true' : undefined}>
-              <Image src={k.image} alt={k.alt ?? k.caption ?? ''} height={200} />
-              {k.caption && <span>{k.caption}</span>}
-            </li>
-          ))}
+          {[...row, ...row].map((k, i) => {
+            // Each patch is listed four times (two rows, each repeated for the loop).
+            // Only the first copy is in the tab order and visible to screen readers.
+            const hidden = i >= row.length || r === 1;
+            return (
+              <li aria-hidden={hidden ? 'true' : undefined}>
+                <button
+                  type="button"
+                  class="patches__open"
+                  tabindex={hidden ? -1 : undefined}
+                  aria-label={`Suurenna: ${k.caption ?? k.alt}`}
+                  data-large={k.large}
+                  data-alt={k.alt}
+                  data-caption={k.caption ?? ''}
+                >
+                  <Image src={k.image} alt={k.alt} height={200} />
+                </button>
+                {k.caption && <span>{k.caption}</span>}
+              </li>
+            );
+          })}
         </ul>
       </div>
     ))
   }
+
+  <dialog class="patch-dialog" aria-label="Haalarimerkki" data-patch-dialog>
+    <figure>
+      <img alt="" data-patch-img />
+      <figcaption data-patch-caption></figcaption>
+    </figure>
+    <button type="button" class="patch-dialog__close" aria-label="Sulje" data-patch-close>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+  </dialog>
 </div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-patches]').forEach((root) => {
+    const dialog = root.querySelector<HTMLDialogElement>('[data-patch-dialog]')!;
+    const img = dialog.querySelector<HTMLImageElement>('[data-patch-img]')!;
+    const caption = dialog.querySelector<HTMLElement>('[data-patch-caption]')!;
+
+    let opener: HTMLButtonElement | null = null;
+    let openedWithPointer = false;
+
+    root.querySelectorAll<HTMLButtonElement>('[data-large]').forEach((b) => {
+      b.addEventListener('click', (e) => {
+        opener = b;
+        // detail is 0 when the button was "clicked" with Enter or Space
+        openedWithPointer = e.detail > 0;
+        // Hide the image until the new one has loaded, so the previous patch never flashes
+        img.classList.remove('is-loaded');
+        img.removeAttribute('src');
+        img.src = b.dataset.large!;
+        img.alt = b.dataset.alt!;
+        caption.textContent = b.dataset.caption!;
+        caption.hidden = !b.dataset.caption;
+        dialog.showModal();
+      });
+    });
+
+    img.addEventListener('load', () => img.classList.add('is-loaded'));
+
+    // The browser returns focus to the patch that opened the dialog, which keeps its row
+    // paused. Keyboard users need that focus back; mouse and touch users do not.
+    dialog.addEventListener('close', () => {
+      if (openedWithPointer) opener?.blur();
+    });
+
+    dialog.querySelector('[data-patch-close]')!.addEventListener('click', () => dialog.close());
+    // Clicking the dark area around the patch closes the dialog too
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+  });
+</script>
 
 <style>
   .patches {
     display: grid;
-    gap: 18px;
-    overflow: hidden;
-    padding-block: 8px;
+    gap: 0;
   }
+  /* The rows hide the patches that have scrolled out, so they need room above and below
+     for a patch that grows and tilts on hover, and for its shadow. */
   .patches__row {
     overflow: hidden;
+    padding-block: 22px;
     mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
   }
   .patches__track {
@@ -50,7 +127,9 @@ const rows = [images, [...images].reverse()];
   .patches__row--reverse .patches__track {
     animation-direction: reverse;
   }
-  .patches__row:hover .patches__track {
+  /* Paused under the mouse, and while a patch has keyboard focus */
+  .patches__row:hover .patches__track,
+  .patches__row:has(:focus-visible) .patches__track {
     animation-play-state: paused;
   }
   .patches li {
@@ -58,13 +137,27 @@ const rows = [images, [...images].reverse()];
     justify-items: center;
     gap: 6px;
   }
+  .patches__open {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+    border-radius: var(--radius-btn);
+  }
+  .patches__open:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
   .patches img {
+    display: block;
     height: clamp(110px, 16vw, 180px);
     width: auto;
     transition: transform 0.3s;
     filter: drop-shadow(0 6px 14px rgb(0 0 0 / 0.18));
   }
-  .patches li:hover img {
+  .patches__open:hover img,
+  .patches__open:focus-visible img {
     transform: scale(1.06) rotate(-3deg);
   }
   .patches span {
@@ -81,6 +174,92 @@ const rows = [images, [...images].reverse()];
       overflow-x: auto;
     }
     .patches__track {
+      animation: none;
+    }
+  }
+
+  /* Enlarged patch */
+  .patch-dialog {
+    max-width: none;
+    max-height: none;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: var(--gutter);
+    border: 0;
+    background: none;
+    display: none;
+    place-items: center;
+  }
+  .patch-dialog[open] {
+    display: grid;
+    animation: fade 0.2s ease-out;
+  }
+  .patch-dialog::backdrop {
+    background: rgb(17 19 22 / 0.85);
+    animation: fade 0.2s ease-out;
+  }
+  .patch-dialog figure {
+    margin: 0;
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+  }
+  .patch-dialog img {
+    max-width: min(90vw, 900px);
+    max-height: 78vh;
+    width: auto;
+    height: auto;
+    filter: drop-shadow(0 10px 30px rgb(0 0 0 / 0.4));
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .patch-dialog img.is-loaded {
+    opacity: 1;
+  }
+  .patch-dialog figcaption {
+    color: var(--on-ink);
+    font-family: var(--font-head);
+    font-size: 1.4rem;
+    letter-spacing: 0.02em;
+  }
+  .patch-dialog__close {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: var(--radius-btn);
+    background: rgb(255 255 255 / 0.12);
+    color: #fff;
+    cursor: pointer;
+  }
+  .patch-dialog__close:hover {
+    background: rgb(255 255 255 / 0.22);
+  }
+  .patch-dialog__close:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+  .patch-dialog__close svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .patch-dialog[open],
+    .patch-dialog::backdrop {
       animation: none;
     }
   }
