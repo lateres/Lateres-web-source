@@ -16,9 +16,38 @@ gallery:
   - image: Bunu4.jpg
     alt: Jäseniä istumassa pöydän ääressä bunkkerin kerhohuoneessa
 
-# Reittikartta sivun lopussa: kartta seuraa reittiä yliopistolta Bunulle, kun sivua vieritetään alas.
+# Reittikartta sivun lopussa: reitti yliopistolta Bunulle piirtyy, kun kartta tulee näkyviin.
 map:
   title: Näin löydät Bunulle
+
+  # Paikat desimaaliasteina (esim. Google Mapsista: klikkaa paikkaa hiiren oikealla
+  # painikkeella, niin ylimpänä näkyvät koordinaatit, jotka saa kopioitua).
+  # Kun muutat paikkoja, aja `npm run map`, joka laskee kävelyreitin uudelleen.
+  # Ennen sitä sivuston koonti pysähtyy ja muistuttaa asiasta.
+  start:
+    name: LUT-yliopisto
+    lat: 61.064972
+    lon: 28.094806
+  # Välipisteet, joiden kautta reitti kulkee (järjestyksessä). Voi jättää pois.
+  via:
+    - name: Punkkerikatu
+      lat: 61.05974
+      lon: 28.10171
+    - name: Lampisuonkadun pää
+      lat: 61.059428
+      lon: 28.100159
+
+  destination:
+    name: Bunu
+    lat: 61.059164
+    lon: 28.099686
+
+  # Kuinka monessa sekunnissa reitti piirtyy
+  duration: 3.2
+  # Kohteen kuva (tiedosto tässä kansiossa). Ilman tätä käytetään yhdistyksen logoa.
+  # logo: bunu.png
+  # Kohteen kuvan koko kartalla pikseleinä
+  logo_size: 26
 ---
 
 LaTeRes järjestää osana normaalia toimintaansa kerhoiltoja jäsenilleen. Kerhoiltojen tarkoituksena on tuoda jäseniä yhteen ja tarjota aika ja paikka maanpuolustushenkiseen oleskeluun ja tekemiseen. Kerhoiltoja järjestetään normaalisti joka toinen tiistai LaTeResin kerhotalona toimivassa vanhassa Salpalinjan bunkkerissa. Tuttavallisemmin bununa tunnettu LaTeResin käyttöön annettu konekivääribunkkeri tarjoaa loistavat puitteet ja tunnelman kerhoilloille. Bunu sijaitsee Punkkerikatu 5:n takana olevassa metsässä. Helpoiten paikalle löytää kulkemalla Lampisuonkatu loppuun asti ja seuraamalla portaita alas.

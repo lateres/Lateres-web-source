@@ -60,7 +60,7 @@ const mapData = maps[`../../data/maps/${t.id}.json`]?.default;
     </div>
   </section>
 
-  {d.map && mapData && <RouteMap data={mapData} title={d.map.title} />}
+  {d.map && mapData && <RouteMap data={mapData} settings={d.map} id={t.id} />}
 
   {
     d.gallery.length > 0 && (

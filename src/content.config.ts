@@ -20,6 +20,13 @@ const image = (img: SchemaContext['image']) =>
 
 const link = z.object({ name: z.string(), url: z.string() });
 
+/** A place on a route map, in decimal degrees (e.g. 61.05918). */
+const place = z.object({
+  name: z.string(),
+  lat: z.number().min(-90).max(90),
+  lon: z.number().min(-180).max(180),
+});
+
 /** One collection per page so every page gets its own precise field checks. */
 const page = <T extends z.ZodRawShape>(folder: string, fields: (ctx: SchemaContext) => T) =>
   defineCollection({
@@ -80,10 +87,18 @@ export const collections = {
         where: z.string().optional(),
         gallery_style: z.enum(['carousel', 'patches']).default('carousel'),
         gallery: z.array(z.object({ image: image(ctx.image), caption: z.string().optional(), alt: z.string().optional() })).default([]),
-        // Scroll-driven route map (data in src/data/maps/<folder name>.json, made with `npm run map`)
+        // Route map at the end of the page. The places below are read by `npm run map`, which
+        // calculates the walking route into src/data/maps/<folder name>.json. The build stops
+        // if the places here and that file no longer match.
         map: z
           .object({
             title: z.string().default('Näin löydät perille'),
+            start: place,
+            via: z.array(place).default([]),
+            destination: place,
+            duration: z.number().positive().default(3.2),
+            logo: image(ctx.image).optional(),
+            logo_size: z.number().positive().default(26),
           })
           .optional(),
       }),

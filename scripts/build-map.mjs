@@ -7,30 +7,26 @@
 // an SVG-ready file to src/data/maps/<id>.json. The site never loads anything
 // from OpenStreetMap at runtime – the map is drawn from this file.
 //
+// The route's places (start, via, destination) are read from the `map:` section of
+// content/activities/<id>/index.md. Everything else about the map is set below.
+//
 // Map data © OpenStreetMap contributors (ODbL).
 
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { parse as parseYaml } from 'yaml';
 
 const MAPS = {
   // Used by content/activities/kerhoilta (folder name = id)
   kerhoilta: {
     // Visible area
     bounds: { south: 61.0515, north: 61.0682, west: 28.0850, east: 28.1075 },
-    // Route is walked through these points in order. One leg per pair.
-    route: [
-      // 61°03'53.9"N 28°05'41.3"E (or use campus: true to start at the campus main building)
-      { name: 'LUT-yliopisto', lat: 61.064972, lon: 28.094806 },
-      { name: 'Punkkerikatu', lat: 61.05974, lon: 28.10171 },
-      { name: 'Lampisuonkadun pää', lat: 61.05939, lon: 28.09988 },
-      { name: 'Bunu', lat: 61.05918, lon: 28.09943, destination: true },
-    ],
     // Extra markers (e.g. bus stops)
     // Bus stops at Skinnarilankatu / Punkkerikatu (both directions)
     markers: [
       { name: 'Punkkerinmäki', direction: 'keskustasta', lat: 61.0607838, lon: 28.1035769, type: 'bus' },
       { name: 'Punkkerinmäki', direction: 'keskustaan', lat: 61.0600276, lon: 28.1032919, type: 'bus' },
     ],
-    // Buildings to highlight in yellow (OSM name)
+    // Buildings drawn in the campus colour (OSM name)
     highlight: [{ osm: 'Lappeenrannan Ylioppilastalo', name: 'Ylioppilastalo' }],
     // Campus: every building inside this OSM area is drawn darker and labelled
     campus: { area: 'Lappeenrannan teknillinen yliopisto', name: 'LUT-yliopisto' },
@@ -44,7 +40,12 @@ const WIDTH = 1000; // SVG units
 // ---------------------------------------------------------------------------
 
 for (const [id, k] of Object.entries(MAPS)) {
+  k.route = readRoute(id);
   const r = k.bounds;
+  for (const q of k.route) {
+    if (q.lat < r.south || q.lat > r.north || q.lon < r.west || q.lon > r.east)
+      throw new Error(`[${id}] "${q.name}" (${q.lat}, ${q.lon}) is outside the map area. Change bounds in scripts/build-map.mjs.`);
+  }
   const pad = 0.004;
   const url = `https://api.openstreetmap.org/api/0.6/map?bbox=${r.west - pad},${r.south - pad},${r.east + pad},${r.north + pad}`;
   console.log(`[${id}] Downloading ${url}`);
@@ -138,13 +139,6 @@ for (const [id, k] of Object.entries(MAPS)) {
     }
   }
 
-  // Route points marked campus: true start from the campus main building
-  for (const q of k.route) {
-    if (!q.campus) continue;
-    if (!campusMain) throw new Error('Campus main building not found');
-    [q.lat, q.lon] = campusMain.c.map((v) => +v.toFixed(6));
-  }
-
   // ---- Walking route (Dijkstra over the street/path network) ----
   const penalty = { path: 1.6, track: 1.5, steps: 1.2, service: 1.1 };
   const walkable = new Set(['footway', 'cycleway', 'path', 'track', 'steps', 'pedestrian', 'residential', 'unclassified', 'service', 'living_street', 'tertiary', 'secondary', 'road']);
@@ -225,6 +219,16 @@ for (const [id, k] of Object.entries(MAPS)) {
 }
 
 // ---------------------------------------------------------------------------
+
+/** start → via… → destination from the `map:` section of the activity's index.md. */
+function readRoute(id) {
+  const file = `content/activities/${id}/index.md`;
+  const front = readFileSync(file, 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  const m = front && parseYaml(front[1])?.map;
+  if (!m?.start || !m?.destination) throw new Error(`${file}: map.start and map.destination are required`);
+  const place = (q) => ({ name: q.name, lat: Number(q.lat), lon: Number(q.lon) });
+  return [place(m.start), ...(m.via ?? []).map(place), { ...place(m.destination), destination: true }];
+}
 
 function parse(xml) {
   const nodes = new Map();

@@ -1,0 +1,86 @@
+---
+// The background map (water, green areas, streets, buildings, street names) used by
+// RouteMap.astro. Colours come from CSS variables set by the map component (--map-*), and
+// line widths are multiplied by --z (map units per screen pixel) so they look the same at
+// every zoom level.
+interface Props {
+  map: any;
+  uid: string;
+  green?: boolean;
+}
+const { map, uid, green = false } = Astro.props;
+---
+
+<defs>
+  {map.labels.map((n: any, i: number) => <path id={`${uid}-n${i}`} d={n.d} />)}
+</defs>
+<rect class="ml-land" x="-3000" y="-3000" width="8000" height="8000" />
+<g class="ml-water">{map.water.map((d: string) => <path d={d} />)}</g>
+{green && <g class="ml-green">{map.green.map((d: string) => <path d={d} />)}</g>}
+<g class="ml-paths">{map.paths.map((d: string) => <path d={d} />)}</g>
+<g class="ml-roads">{map.roads.map((d: string) => <path d={d} />)}</g>
+<g class="ml-main-roads">{map.main_roads.map((d: string) => <path d={d} />)}</g>
+<g class="ml-buildings">{map.buildings.map((d: string) => <path d={d} />)}</g>
+<g class="ml-campus">{map.campus.map((d: string) => <path d={d} />)}</g>
+<g class="ml-campus">{map.highlighted.map((r: any) => <path d={r.d} />)}</g>
+<g class="ml-labels" aria-hidden="true">
+  {
+    map.labels.map((n: any, i: number) => (
+      <text>
+        <textPath href={`#${uid}-n${i}`} startOffset="50%" text-anchor="middle">
+          {n.name}
+        </textPath>
+      </text>
+    ))
+  }
+</g>
+
+<style>
+  .ml-land {
+    fill: var(--map-land);
+  }
+  .ml-water path {
+    fill: var(--map-water);
+  }
+  .ml-green path {
+    fill: var(--map-green);
+  }
+  .ml-buildings path {
+    fill: var(--map-building);
+  }
+  .ml-campus path {
+    fill: var(--map-campus);
+    fill-rule: evenodd;
+  }
+  .ml-paths path,
+  .ml-roads path,
+  .ml-main-roads path {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .ml-paths path {
+    stroke: var(--map-path);
+    stroke-width: calc(1px * var(--z));
+  }
+  .ml-roads path {
+    stroke: var(--map-road);
+    stroke-width: calc(2px * var(--z));
+  }
+  .ml-main-roads path {
+    stroke: var(--map-main-road);
+    stroke-width: calc(3.5px * var(--z));
+  }
+  .ml-labels text {
+    font-family: var(--font-body);
+    font-size: calc(10px * var(--z));
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    fill: var(--map-name);
+    stroke: var(--map-land);
+    stroke-width: calc(4px * var(--z));
+    paint-order: stroke;
+    dominant-baseline: central;
+  }
+</style>
