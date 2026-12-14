@@ -8,6 +8,7 @@ import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
 import defaultLogo from '../assets/logo.svg';
 import MapLayers from './map/MapLayers.astro';
+import MapLabels from './map/MapLabels.astro';
 import { boxAround, viewBox, parseRoute, type XY } from '../lib/route-geometry';
 import { toMgrs } from '../lib/mgrs';
 
@@ -21,6 +22,7 @@ interface Props {
     via: Place[];
     destination: Place;
     duration: number;
+    marker: 'dot' | 'logo';
     logo?: ImageMetadata;
     logo_size: number;
   };
@@ -43,13 +45,30 @@ if (wanted.length !== made.length || wanted.some((p, i) => !same(p, made[i]))) {
 const start = { ...settings.start, xy: made[0].xy };
 const destination = { ...settings.destination, xy: made.at(-1)!.xy };
 
-// The destination picture: SVGs as they are, photos resized (3× for sharp screens)
+// The destination marker: a dot, or a picture (`logo`, or the LaTeRes logo when none is set).
+// SVG pictures are used as they are, photos resized (3× for sharp screens).
 const logo = settings.logo ?? defaultLogo;
-const logoSrc = logo.format === 'svg' ? logo.src : (await getImage({ src: logo, width: Math.round(logoSize * 3) })).src;
+const logoSrc =
+  settings.marker !== 'logo'
+    ? null
+    : logo.format === 'svg'
+      ? logo.src
+      : (await getImage({ src: logo, width: Math.round(logoSize * 3) })).src;
+const dot = logoSize * 0.2; // the dot's radius
+const markerHalf = logoSrc ? logoSize / 2 : dot + 2; // for placing the name below it
 
 const uid = 'e' + Math.random().toString(36).slice(2, 8);
 const busStops = map.markers.filter((m: any) => m.type === 'bus');
-const box = boxAround([...parseRoute(map.route), ...busStops.map((m: any) => m.xy)], 80);
+const route = parseRoute(map.route);
+const framed = [...route, ...busStops.map((m: any) => m.xy)];
+// Wide screens: the route and bus stops. Tall (phone) screens leave little room beside the
+// route, so the frame also takes in the middle of the campus to show more of the university.
+const box = boxAround(framed, 80);
+const campus: XY | undefined = map.campus_label?.xy;
+const tallBox = campus ? boxAround([...framed, campus], 70) : box;
+// Close-up shown when a phone user taps the map: the end of the walk (the places after the
+// start), the destination and the bus stops
+const nearBox = boxAround([...made.slice(1).map((p) => p.xy), ...busStops.map((m: any) => m.xy)], 55);
 ---
 
 <section class="re section" data-route-brief data-duration={duration}>
@@ -61,19 +80,24 @@ const box = boxAround([...parseRoute(map.route), ...busStops.map((m: any) => m.x
       <svg
         class="re__map"
         viewBox={viewBox(box)}
+        data-wide={viewBox(box)}
+        data-tall={viewBox(tallBox)}
+        data-near={viewBox(nearBox)}
         preserveAspectRatio="xMidYMid meet"
         role="img"
         aria-label={`Kartta: kävelyreitti paikasta ${start.name} kohteeseen ${destination.name}.`}
         data-svg
       >
-        <MapLayers map={map} uid={uid} green />
+        <MapLayers map={map} green />
 
         <path class="re__ahead" d={map.route} />
         <path class="re__route" d={map.route} data-route />
 
+        <MapLabels map={map} uid={uid} route={route} />
+
         {
           busStops.map((m: any) => (
-            <g class="re__pin" style={`--x:${m.xy[0]}px;--y:${m.xy[1]}px`}>
+            <g class="re__pin re__stop" style={`--x:${m.xy[0]}px;--y:${m.xy[1]}px`}>
               <g class="re__scale">
                 <rect class="re__bus" x="-8" y="-8" width="16" height="16" rx="4" />
                 <path class="re__bus-icon" d="M-4 3.5v-6.5a1.4 1.4 0 0 1 1.4-1.4h5.2a1.4 1.4 0 0 1 1.4 1.4v6.5M-4 0h8M-2.6 3.5v1.6M2.6 3.5v1.6" />
@@ -90,14 +114,23 @@ const box = boxAround([...parseRoute(map.route), ...busStops.map((m: any) => m.x
 
         <g class="re__pin re__dest" style={`--x:${destination.xy[0]}px;--y:${destination.xy[1]}px`}>
           <g class="re__scale">
-            <image class="re__logo" href={logoSrc} x={-logoSize / 2} y={-logoSize / 2} width={logoSize} height={logoSize} />
-            <text y={logoSize / 2 + 19} text-anchor="middle">{destination.name}</text>
-            <text class="re__mgrs" y={logoSize / 2 + 36} text-anchor="middle">{toMgrs(destination.lat, destination.lon)}</text>
+            {
+              logoSrc ? (
+                <image class="re__logo" href={logoSrc} x={-logoSize / 2} y={-logoSize / 2} width={logoSize} height={logoSize} />
+              ) : (
+                <circle class="re__logo re__dot" r={dot} />
+              )
+            }
+            <text y={markerHalf + 19} text-anchor="middle">{destination.name}</text>
+            <text class="re__mgrs" y={markerHalf + 36} text-anchor="middle">{toMgrs(destination.lat, destination.lon)}</text>
           </g>
         </g>
 
       </svg>
 
+      <button type="button" class="re__zoom" data-zoom aria-pressed="false" aria-label={`Näytä ${destination.name} lähempää`}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 20 20M8 10.5h5" /><path class="re__zoom-plus" d="M10.5 8v5" /></svg>
+      </button>
       <button type="button" class="re__replay" data-replay aria-label="Toista reitti">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" /></svg>
       </button>
@@ -108,7 +141,7 @@ const box = boxAround([...parseRoute(map.route), ...busStops.map((m: any) => m.x
 </section>
 
 <script>
-  import { trackZoom } from '../lib/map-zoom';
+  import { trackZoom, updateZoom } from '../lib/map-zoom';
 
   document.querySelectorAll<HTMLElement>('[data-route-brief]').forEach((root) => {
     const svg = root.querySelector<SVGSVGElement>('[data-svg]')!;
@@ -117,7 +150,19 @@ const box = boxAround([...parseRoute(map.route), ...busStops.map((m: any) => m.x
     const duration = Number(root.dataset.duration) * 1000 || 3200;
     route.style.strokeDasharray = `${length} ${length}`;
 
-    trackZoom(svg);
+    // Phones (taller than wide) get the frame that shows more of the campus, and can zoom
+    // in to the destination (see "Close-up" below)
+    let near = false;
+    let zooming = 0;
+    const isTall = () => svg.clientHeight > svg.clientWidth;
+    const phone = matchMedia('(max-width: 700px)'); // same as the CSS below
+    const frameFor = () => (near ? svg.dataset.near! : isTall() ? svg.dataset.tall! : svg.dataset.wide!);
+    trackZoom(svg, () => {
+      if (zooming) return;
+      if (near && !phone.matches) setNear(false, false);
+      const vb = frameFor();
+      if (svg.getAttribute('viewBox') !== vb) svg.setAttribute('viewBox', vb);
+    });
 
     // The route draws itself from the start to the destination
     const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
@@ -150,6 +195,35 @@ const box = boxAround([...parseRoute(map.route), ...busStops.map((m: any) => m.x
       { threshold: 0.5 },
     ).observe(svg);
     root.querySelector('[data-replay]')!.addEventListener('click', play);
+
+    // Close-up: on phones, tapping the map (or the magnifier button) glides in to the
+    // destination and back out again
+    const zoomButton = root.querySelector<HTMLButtonElement>('[data-zoom]')!;
+    const numbers = (vb: string) => vb.split(' ').map(Number);
+    function setNear(on: boolean, animate = true) {
+      near = on;
+      root.classList.toggle('is-near', on);
+      zoomButton.setAttribute('aria-pressed', String(on));
+      cancelAnimationFrame(zooming);
+      zooming = 0;
+      const from = numbers(svg.getAttribute('viewBox')!);
+      const to = numbers(frameFor());
+      const set = (t: number) => {
+        svg.setAttribute('viewBox', from.map((a, i) => (a + (to[i] - a) * t).toFixed(1)).join(' '));
+        updateZoom(svg);
+      };
+      if (!animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return set(1);
+      const begin = performance.now();
+      const frame = (now: number) => {
+        const t = Math.min(1, (now - begin) / 700);
+        set(ease(t));
+        zooming = t < 1 ? requestAnimationFrame(frame) : 0;
+      };
+      zooming = requestAnimationFrame(frame);
+    }
+    const toggle = () => phone.matches && setNear(!near);
+    svg.addEventListener('click', toggle);
+    zoomButton.addEventListener('click', toggle);
   });
 </script>
 
@@ -224,8 +298,17 @@ const box = boxAround([...parseRoute(map.route), ...busStops.map((m: any) => m.x
     transform-origin: center;
     transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
   }
+  /* The destination dot, with a light ring so it stands out from the map and the route */
+  .re__dot {
+    fill: var(--text);
+    stroke: var(--map-land);
+    stroke-width: 2px;
+  }
   .re.arrived .re__logo {
     transform: scale(1.18);
+  }
+  .re__stop .re__scale {
+    transform: scale(calc(var(--z) * var(--stop-size, 1)));
   }
   .re__bus {
     fill: #1d5fbf;
@@ -241,7 +324,8 @@ const box = boxAround([...parseRoute(map.route), ...busStops.map((m: any) => m.x
   }
 
   /* Replay button and source */
-  .re__replay {
+  .re__replay,
+  .re__zoom {
     position: absolute;
     top: 12px;
     right: 12px;
@@ -256,13 +340,16 @@ const box = boxAround([...parseRoute(map.route), ...busStops.map((m: any) => m.x
     color: var(--text);
     cursor: pointer;
   }
-  .re__replay:hover {
+  .re__replay:hover,
+  .re__zoom:hover {
     background: #fff;
   }
-  .re__replay:focus-visible {
+  .re__replay:focus-visible,
+  .re__zoom:focus-visible {
     outline: 2px solid var(--accent);
   }
-  .re__replay svg {
+  .re__replay svg,
+  .re__zoom svg {
     width: 20px;
     height: 20px;
     fill: none;
@@ -274,11 +361,21 @@ const box = boxAround([...parseRoute(map.route), ...busStops.map((m: any) => m.x
   .re:not(.on-js) .re__replay {
     display: none;
   }
+
+  /* Close-up button: phones only (the map is tall there), next to the replay button */
+  .re__zoom {
+    display: none;
+  }
+  .re__zoom-plus {
+    transition: opacity 0.2s;
+  }
+  .re.is-near .re__zoom-plus {
+    opacity: 0;
+  }
+  /* Below the map, so it never covers anything on it */
   .re__source {
-    position: absolute;
-    right: 10px;
-    bottom: 8px;
-    margin: 0;
+    margin: 6px 2px 0;
+    text-align: right;
     font-size: 0.7rem;
     color: var(--muted);
   }
@@ -301,6 +398,19 @@ const box = boxAround([...parseRoute(map.route), ...busStops.map((m: any) => m.x
   @media (max-width: 700px) {
     .re__map {
       aspect-ratio: 4 / 5;
+    }
+    .re {
+      --stop-size: 0.7;
+    }
+    .re.on-js .re__map {
+      cursor: zoom-in;
+    }
+    .re.on-js.is-near .re__map {
+      cursor: zoom-out;
+    }
+    .re.on-js .re__zoom {
+      display: grid;
+      right: 60px;
     }
   }
 </style>

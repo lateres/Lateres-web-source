@@ -44,9 +44,11 @@ map:
 
   # Kuinka monessa sekunnissa reitti piirtyy
   duration: 3.2
-  # Kohteen kuva (tiedosto tässä kansiossa). Ilman tätä käytetään yhdistyksen logoa.
+  # Kohteen merkki kartalla: dot (piste) tai logo (kuva)
+  marker: dot
+  # Kun marker on logo: kuva tässä kansiossa. Ilman tätä käytetään yhdistyksen logoa.
   # logo: bunu.png
-  # Kohteen kuvan koko kartalla pikseleinä
+  # Merkin koko kartalla pikseleinä
   logo_size: 26
 ---
 

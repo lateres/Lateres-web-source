@@ -97,6 +97,7 @@ export const collections = {
             via: z.array(place).default([]),
             destination: place,
             duration: z.number().positive().default(3.2),
+            marker: z.enum(['dot', 'logo']).default('dot'),
             logo: image(ctx.image).optional(),
             logo_size: z.number().positive().default(26),
           })

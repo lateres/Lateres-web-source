@@ -1,19 +1,15 @@
 ---
-// The background map (water, green areas, streets, buildings, street names) used by
-// RouteMap.astro. Colours come from CSS variables set by the map component (--map-*), and
-// line widths are multiplied by --z (map units per screen pixel) so they look the same at
-// every zoom level.
+// The background map (water, green areas, streets, buildings) used by RouteMap.astro.
+// Street names are in MapLabels.astro, drawn separately above the route. Colours come from
+// CSS variables set by the map component (--map-*), and line widths are multiplied by --z
+// (map units per screen pixel) so they look the same at every zoom level.
 interface Props {
   map: any;
-  uid: string;
   green?: boolean;
 }
-const { map, uid, green = false } = Astro.props;
+const { map, green = false } = Astro.props;
 ---
 
-<defs>
-  {map.labels.map((n: any, i: number) => <path id={`${uid}-n${i}`} d={n.d} />)}
-</defs>
 <rect class="ml-land" x="-3000" y="-3000" width="8000" height="8000" />
 <g class="ml-water">{map.water.map((d: string) => <path d={d} />)}</g>
 {green && <g class="ml-green">{map.green.map((d: string) => <path d={d} />)}</g>}
@@ -23,17 +19,6 @@ const { map, uid, green = false } = Astro.props;
 <g class="ml-buildings">{map.buildings.map((d: string) => <path d={d} />)}</g>
 <g class="ml-campus">{map.campus.map((d: string) => <path d={d} />)}</g>
 <g class="ml-campus">{map.highlighted.map((r: any) => <path d={r.d} />)}</g>
-<g class="ml-labels" aria-hidden="true">
-  {
-    map.labels.map((n: any, i: number) => (
-      <text>
-        <textPath href={`#${uid}-n${i}`} startOffset="50%" text-anchor="middle">
-          {n.name}
-        </textPath>
-      </text>
-    ))
-  }
-</g>
 
 <style>
   .ml-land {
@@ -70,17 +55,5 @@ const { map, uid, green = false } = Astro.props;
   .ml-main-roads path {
     stroke: var(--map-main-road);
     stroke-width: calc(3.5px * var(--z));
-  }
-  .ml-labels text {
-    font-family: var(--font-body);
-    font-size: calc(10px * var(--z));
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    fill: var(--map-name);
-    stroke: var(--map-land);
-    stroke-width: calc(4px * var(--z));
-    paint-order: stroke;
-    dominant-baseline: central;
   }
 </style>

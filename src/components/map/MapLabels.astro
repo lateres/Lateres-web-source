@@ -1,0 +1,101 @@
+---
+// Street names for RouteMap.astro, drawn along the streets. They are drawn above the route,
+// so the route never hides them. A name on a street the route walks along is lifted beside
+// the street so it doesn't cover the route, on the side where the route isn't (data-lift,
+// applied in src/lib/map-zoom.ts).
+// Names that don't fit their street at the current zoom are shrunk a little or hidden.
+import type { XY } from '../../lib/route-geometry';
+import { parseRoute } from '../../lib/route-geometry';
+
+interface Props {
+  map: any;
+  uid: string;
+  /** The walking route; names lying on it are lifted beside the street */
+  route?: XY[];
+}
+const { map, uid, route = [] } = Astro.props;
+
+// Distance from point p to the line segment a–b
+const toSegment = (p: XY, a: XY, b: XY) => {
+  const [dx, dy] = [b[0] - a[0], b[1] - a[1]];
+  const t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy || 1)));
+  return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy);
+};
+const toRoute = (p: XY) => Math.min(...route.slice(1).map((b, i) => toSegment(p, route[i], b)));
+// A name is "on the route" when most of its street is within ~20 m of it
+const onRoute = (d: string) => {
+  if (route.length < 2) return false;
+  const pts = parseRoute(d);
+  const near = pts.filter((p) => toRoute(p) * map.metres_per_unit < 20).length;
+  return near / pts.length > 0.5;
+};
+
+/*
+  Which side of the street a name on the route is lifted to: 1 = the left side when walking
+  along the street in the direction the name is written ("above" the text), -1 = the right
+  side. Points beside the middle of the street, where the name sits, are tried on both
+  sides, and the side further from the route wins, so the name doesn't land on the route
+  where it turns (e.g. Punkkerikatu at the Lampisuonkatu corner).
+*/
+const liftSide = (d: string) => {
+  const pts = parseRoute(d);
+  const legs = pts.slice(1).map((b, i) => ({ a: pts[i], b, len: Math.hypot(b[0] - pts[i][0], b[1] - pts[i][1]) }));
+  const total = legs.reduce((sum, l) => sum + l.len, 0);
+  const off = 15; // map units beside the street
+  const score = [0, 0]; // [side 1, side -1]
+  let walked = 0;
+  for (const { a, b, len } of legs) {
+    for (let t = 0; t < len; t += 4) {
+      const along = walked + t;
+      if (Math.abs(along - total / 2) > 70) continue; // only where the name is
+      const [ux, uy] = [(b[0] - a[0]) / len, (b[1] - a[1]) / len];
+      const p: XY = [a[0] + ux * t, a[1] + uy * t];
+      const left: XY = [p[0] + uy * off, p[1] - ux * off];
+      const right: XY = [p[0] - uy * off, p[1] + ux * off];
+      score[0] += Math.min(toRoute(left), 30);
+      score[1] += Math.min(toRoute(right), 30);
+    }
+    walked += len;
+  }
+  return score[0] >= score[1] ? 1 : -1;
+};
+---
+
+<defs>
+  {map.labels.map((n: any, i: number) => <path id={`${uid}-n${i}`} d={n.d} />)}
+</defs>
+<g class="ml-labels" aria-hidden="true">
+  {
+    map.labels.map((n: any, i: number) => (
+      <text data-label={`${uid}-n${i}`} data-lift={onRoute(n.d) ? liftSide(n.d) : undefined}>
+        <textPath href={`#${uid}-n${i}`} startOffset="50%" text-anchor="middle">
+          {n.name}
+        </textPath>
+      </text>
+    ))
+  }
+  <text class="ml-measure" data-measure></text>
+</g>
+
+<style>
+  .ml-labels text {
+    font-family: var(--font-body);
+    font-size: calc(10px * var(--z));
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    fill: var(--map-name);
+    stroke: var(--map-land);
+    stroke-width: calc(4px * var(--z));
+    paint-order: stroke;
+    dominant-baseline: central;
+  }
+  /* Names lifted beside the route are a bit smaller (also in src/lib/map-zoom.ts) */
+  .ml-labels text[data-lift] {
+    font-size: calc(9px * var(--z));
+  }
+  .ml-labels .ml-measure,
+  .ml-labels .ml-hidden {
+    visibility: hidden;
+  }
+</style>
