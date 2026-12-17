@@ -11,6 +11,11 @@ quick_links:
     url: https://www.rul.fi/jasenille/rul-plus/
   - name: Instagram
     url: https://www.instagram.com/lateres_ry/
+
+# Yhteystietokortti sivun lopussa. Sähköpostiosoite tulee settings.yaml-tiedostosta (secretary_email).
+contact:
+  title: Yhteystiedot
+  text: "Kysyttävää jäsenasioista? Ota yhteyttä suoraan yhdistyksen sihteeriin:"
 ---
 
 ## Jäsenrekisteri
@@ -36,7 +41,3 @@ Lähetä sähköpostia yhdistyksen sihteerille. Kerro viestissä:
 - nimesi
 - jäsennumerosi, jos tiedossa
 - lyhyt selitys eropäätöksestäsi (vapaaehtoinen)
-
-## Yhteystiedot
-
-Kysyttävää jäsenasioista? Ota yhteyttä suoraan yhdistyksen sihteeriin: **sihteeri(at)lateres.fi**

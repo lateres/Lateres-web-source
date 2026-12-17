@@ -3,6 +3,7 @@ import { getEntry, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Logo from '../components/Logo.astro';
+import Linkify from '../components/Linkify.astro';
 
 const page = (await getEntry('association', 'index'))!;
 const { Content } = await render(page);
@@ -57,7 +58,7 @@ const d = page.data;
             <div>
               <span class="eyebrow">Yhteystiedot</span>
               <address>
-                {d.contact.map((r, i) => (i === 0 ? <strong>{r}</strong> : <span>{r}</span>))}
+                {d.contact.map((r, i) => (i === 0 ? <strong>{r}</strong> : <span><Linkify text={r} /></span>))}
               </address>
             </div>
           </div>

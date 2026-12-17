@@ -30,4 +30,4 @@ Lateresin toimintaa voi seurata parhaiten meidän [Instagramista](https://www.in
 
 ## Kysyttävää?
 
-Ota yhteyttä yhdistyksen sihteeriin: **sihteeri(at)lateres.fi**
+Ota yhteyttä yhdistyksen sihteeriin: **sihteeri@lateres.fi**

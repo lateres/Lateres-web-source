@@ -2,10 +2,12 @@
 import { getEntry, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
+import { getSettings } from '../lib/utils';
 
 const page = (await getEntry('members', 'index'))!;
 const { Content } = await render(page);
 const d = page.data;
+const settings = await getSettings();
 ---
 
 <BaseLayout title={d.title} description={d.subtitle} transparent={!!d.image} image={d.image}>
@@ -29,6 +31,16 @@ const d = page.data;
     <div class="wrap">
       <div class="prose guide">
         <Content />
+        {
+          d.contact && (
+            <section class="md-section">
+              <h2>{d.contact.title}</h2>
+              <p>
+                {d.contact.text} <strong><a href={`mailto:${settings.secretary_email}`}>{settings.secretary_email}</a></strong>
+              </p>
+            </section>
+          )
+        }
       </div>
     </div>
   </section>

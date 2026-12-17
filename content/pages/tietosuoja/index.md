@@ -13,7 +13,7 @@ kohdan *Jäsenrekisteri* mukaisesti.
 
 Lappeenrannan Teekkarireserviläiset LaTeRes ry
 
-Yhteydenotot tietosuoja-asioissa: **sihteeri(at)lateres.fi**
+Yhteydenotot tietosuoja-asioissa: **sihteeri@lateres.fi**
 
 ## Mitä tietoja sivustolla kerätään
 

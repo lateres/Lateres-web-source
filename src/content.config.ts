@@ -56,8 +56,8 @@ export const collections = {
       footer: z.string(),
       links: z.array(link),
       instagram: z.string().url(),
-      board_email: z.string(),
-      secretary_email: z.string(),
+      board_email: z.string().email(),
+      secretary_email: z.string().email(),
     }),
   }),
 
@@ -133,6 +133,8 @@ export const collections = {
 
   members: page('jasenille', () => ({
     quick_links: z.array(link).default([]),
+    // Contact card at the end of the page. The email address comes from settings.yaml (secretary_email).
+    contact: z.object({ title: z.string(), text: z.string() }).optional(),
   })),
 
   board: page('hallitus', () => {

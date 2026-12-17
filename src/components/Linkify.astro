@@ -1,0 +1,15 @@
+---
+/*
+  Shows a piece of text from /content and turns every email address in it into a
+  clickable mailto: link. Used for plain-text fields (settings, page subtitles, contact
+  rows); markdown text already does this on its own.
+*/
+interface Props {
+  text: string;
+}
+const { text } = Astro.props;
+// Splitting on a capturing group keeps the addresses: every odd item is an address
+const parts = text.split(/([\w.+-]+@[\w-]+(?:\.[\w-]+)+)/);
+---
+
+{parts.map((part, i) => (i % 2 === 1 ? <a href={`mailto:${part}`}>{part}</a> : part))}

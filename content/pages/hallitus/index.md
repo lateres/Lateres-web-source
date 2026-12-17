@@ -1,6 +1,6 @@
 ---
 title: Hallitus 2026
-subtitle: Yhteydenotto sähköpostilla hallitus(at)lateres.fi
+subtitle: Yhteydenotto sähköpostilla hallitus@lateres.fi
 image: gang.jpg
 
 # Hallituksen jäsenet. "leader: true" näyttää henkilön isompana ylimmällä rivillä.

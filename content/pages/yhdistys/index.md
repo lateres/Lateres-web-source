@@ -27,7 +27,7 @@ history:
 # Yhteystiedot sivun lopussa. Jokainen rivi omalle rivilleen.
 contact:
   - Lappeenrannan Teekkarireserviläiset ry
-  - hallitus(at)lateres.fi
+  - hallitus@lateres.fi
   - Ylioppilastalo, Laserkatu 10
   - 53850 Lappeenranta
   - Y-tunnus 3041760-8

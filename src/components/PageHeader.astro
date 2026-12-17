@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Logo from './Logo.astro';
+import Linkify from './Linkify.astro';
 
 interface Props {
   title: string;
@@ -20,7 +21,7 @@ const { title, subtitle, image, eyebrow } = Astro.props;
       <div class="wrap page-header__inner">
         {eyebrow && <span class="eyebrow">{eyebrow}</span>}
         <h1>{title}</h1>
-        {subtitle && <p class="page-header__subtitle">{subtitle}</p>}
+        {subtitle && <p class="page-header__subtitle"><Linkify text={subtitle} /></p>}
         <slot />
       </div>
       <Logo size={220} decorative class="page-header__watermark" />
@@ -30,7 +31,7 @@ const { title, subtitle, image, eyebrow } = Astro.props;
       <div class="wrap page-header__inner">
         {eyebrow && <span class="eyebrow">{eyebrow}</span>}
         <h1>{title}</h1>
-        {subtitle && <p class="page-header__subtitle">{subtitle}</p>}
+        {subtitle && <p class="page-header__subtitle"><Linkify text={subtitle} /></p>}
         <slot />
       </div>
       <Logo size={360} decorative class="page-header__watermark" />
@@ -51,6 +52,12 @@ const { title, subtitle, image, eyebrow } = Astro.props;
     margin: 12px 0 0;
     font-size: clamp(1.05rem, 2vw, 1.25rem);
     max-width: 60ch;
+  }
+  /* Email addresses in the subtitle (Linkify): same colour as the text, underlined */
+  .page-header__subtitle :global(a) {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   /* Image banner */
