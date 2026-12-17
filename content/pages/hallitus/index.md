@@ -1,6 +1,8 @@
 ---
 title: Hallitus 2026
 subtitle: Yhteydenotto sähköpostilla hallitus@lateres.fi
+# Pieni otsikko sivun nimen yläpuolella.
+eyebrow: Yhdistyksen hallitus
 image: gang.jpg
 
 # Hallituksen jäsenet. "leader: true" näyttää henkilön isompana ylimmällä rivillä.
@@ -34,6 +36,7 @@ board:
 #   lead   = jaoksen vetäjä (name + role)
 #   roles  = henkilöt, joilla on oma tehtävänimike
 #   group  = muut toimihenkilöt yhteisen otsikon alla
+sections_eyebrow: Jaokset
 sections_title: Toimihenkilöt 2026
 sections:
   - name: Ampumajaos

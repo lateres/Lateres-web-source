@@ -1,6 +1,8 @@
 # Koko sivuston yhteiset asetukset: valikko, alatunniste ja yhteystiedot.
 
 name: Lateres ry
+# Teksti logon vieressä yläpalkissa.
+brand_text: LaTeRes
 full_name: Lappeenrannan Teekkarireserviläiset LaTeRes ry
 description: Lappeenrannan teekkarireserviläiset LaTeRes ry – opiskelijoiden maanpuolustusyhdistys Lappeenrannassa.
 
@@ -32,6 +34,10 @@ footer: >-
   alainen yhdistys, jonka tarkoituksena on ylläpitää isänmaallista henkeä ja sotilastaitoja
   Lappeenrantalaisten opiskelijoiden keskuudessa.
 
+# Alatunnisteen otsikot.
+footer_links_title: Linkkejä
+footer_contact_title: Yhteys
+
 # Alatunnisteen linkit.
 links:
   - name: Instagram
@@ -44,5 +50,13 @@ links:
     url: /tietosuoja
 
 instagram: https://www.instagram.com/lateres_ry/
+# Instagram-napin teksti alatunnisteessa.
+instagram_button: Instagram
 board_email: hallitus@lateres.fi
 secretary_email: sihteeri@lateres.fi
+
+# YouTube-videon paikalla näkyvä teksti, ennen kuin kävijä on sallinut videot.
+youtube:
+  notice: Video ladataan YouTubesta vasta suostumuksellasi.
+  button: Näytä video
+  privacy_link: Lue tietosuojaselosteesta

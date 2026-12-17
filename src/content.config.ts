@@ -35,6 +35,8 @@ const page = <T extends z.ZodRawShape>(folder: string, fields: (ctx: SchemaConte
       z.object({
         title: z.string(),
         subtitle: z.string().optional(),
+        // Small label above the page title. Leave out to show none.
+        eyebrow: z.string().optional(),
         image: image(ctx.image).optional(),
         ...fields(ctx),
       }),
@@ -56,8 +58,13 @@ export const collections = {
       footer: z.string(),
       links: z.array(link),
       instagram: z.string().url(),
+      instagram_button: z.string(),
       board_email: z.string().email(),
       secretary_email: z.string().email(),
+      brand_text: z.string(),
+      footer_links_title: z.string(),
+      footer_contact_title: z.string(),
+      youtube: z.object({ notice: z.string(), button: z.string(), privacy_link: z.string() }),
     }),
   }),
 
@@ -92,6 +99,7 @@ export const collections = {
         // if the places here and that file no longer match.
         map: z
           .object({
+            eyebrow: z.string().optional(),
             title: z.string().default('Näin löydät perille'),
             start: place,
             via: z.array(place).default([]),
@@ -110,17 +118,30 @@ export const collections = {
     carousel: z.array(z.object({ image: image(ctx.image), caption: z.string().optional(), alt: z.string().optional() })).default([]),
     video: z.string().optional(),
     video_title: z.string().optional(),
+    hero_buttons: z.array(link).default([]),
+    about_eyebrow: z.string().optional(),
+    activities_section: z.object({
+      eyebrow: z.string().optional(),
+      title: z.string(),
+      all_link: z.string().optional(),
+    }),
+    cta: z.object({ title: z.string(), text: z.string().optional(), button: link.optional() }).optional(),
   })),
 
   association: page('yhdistys', () => ({
+    history_eyebrow: z.string().optional(),
+    history_title: z.string().default('Vuodesta'),
     history_intro: z.string().optional(),
     history: z
       .array(z.object({ year: z.coerce.string(), text: z.string(), faded: z.boolean().default(false) }))
       .default([]),
     contact: z.array(z.string()).default([]),
+    contact_eyebrow: z.string().optional(),
   })),
 
   activitiesPage: page('toiminta', () => ({
+    other_activities_eyebrow: z.string().optional(),
+    other_activities_title: z.string().optional(),
     other_activities: z.array(z.object({ title: z.string(), text: z.string() })).default([]),
   })),
 
@@ -129,6 +150,14 @@ export const collections = {
     membership_fee: z.number(),
     rul_plus: z.number(),
     reminder: z.string(),
+    price_box: z.object({
+      fee_label: z.string(),
+      fee_note: z.string(),
+      rul_plus_label: z.string(),
+      rul_plus_note: z.string(),
+      reminder_label: z.string(),
+      button: z.string(),
+    }),
   })),
 
   members: page('jasenille', () => ({
@@ -141,6 +170,7 @@ export const collections = {
     const person = z.object({ name: z.string(), role: z.string() });
     return {
       board: z.array(person.extend({ leader: z.boolean().default(false) })),
+      sections_eyebrow: z.string().optional(),
       sections_title: z.string().default('Toimihenkilöt'),
       sections: z
         .array(
@@ -158,6 +188,22 @@ export const collections = {
   blogPage: page('blogi', () => ({})),
 
   privacy: page('tietosuoja', () => ({
-    youtube_settings: z.boolean().default(true),
+    // YouTube consent box at the end of the page. Leave out to hide the box.
+    youtube_consent: z
+      .object({
+        title: z.string(),
+        granted: z.string(),
+        denied: z.string(),
+        withdraw_button: z.string(),
+        allow_button: z.string(),
+        no_javascript: z.string(),
+      })
+      .optional(),
+  })),
+
+  notFound: page('404', () => ({
+    heading: z.string(),
+    text: z.string(),
+    button: link,
   })),
 };

@@ -13,7 +13,7 @@ const [latest, ...rest] = posts;
 ---
 
 <BaseLayout title={d.title} description={d.subtitle} transparent={!!d.image} image={d.image}>
-  <PageHeader title={d.title} subtitle={d.subtitle} image={d.image} eyebrow="Lateres kirjoittaa" />
+  <PageHeader title={d.title} subtitle={d.subtitle} image={d.image} eyebrow={d.eyebrow} />
 
   <section class="section section--tight">
     <div class="wrap">

@@ -18,6 +18,7 @@ gallery:
 
 # Reittikartta sivun lopussa: reitti yliopistolta Bunulle piirtyy, kun kartta tulee näkyviin.
 map:
+  eyebrow: Sijainti
   title: Näin löydät Bunulle
 
   # Paikat desimaaliasteina (esim. Google Mapsista: klikkaa paikkaa hiiren oikealla

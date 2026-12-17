@@ -3,6 +3,8 @@
   YouTube embed that loads nothing from Google until the visitor consents.
   The choice is remembered site-wide and can be withdrawn on /tietosuoja.
 */
+import { getSettings } from '../lib/utils';
+
 interface Props {
   video: string;
   title?: string;
@@ -11,14 +13,15 @@ const { video, title = 'YouTube-video' } = Astro.props;
 // Accept watch?v=, youtu.be/ and /embed/ links alike
 const id = video.match(/(?:embed\/|v=|youtu\.be\/)([\w-]{6,})/)?.[1] ?? video;
 const src = `https://www.youtube-nocookie.com/embed/${id}`;
+const t = (await getSettings()).youtube;
 ---
 
 <div class="yt" data-yt-src={src} data-yt-title={title}>
   <div class="yt__placeholder">
     <svg viewBox="0 0 68 48" width="68" height="48" aria-hidden="true"><path d="M66.5 7.7A8.5 8.5 0 0 0 60.5 1.7C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4A8.5 8.5 0 0 0 1.5 7.7C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3Z" fill="#e00" /><path d="M27 34V14l18 10Z" fill="#fff" /></svg>
-    <p>Video ladataan YouTubesta vasta suostumuksellasi.</p>
-    <button type="button" class="btn btn--primary" data-yt-allow>Näytä video</button>
-    <p class="yt__small"><a href="/tietosuoja#youtube-videot">Lue tietosuojaselosteesta</a></p>
+    <p>{t.notice}</p>
+    <button type="button" class="btn btn--primary" data-yt-allow>{t.button}</button>
+    <p class="yt__small"><a href="/tietosuoja#youtube-videot">{t.privacy_link}</a></p>
   </div>
 </div>
 

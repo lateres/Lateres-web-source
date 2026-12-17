@@ -1,12 +1,23 @@
 ---
 title: Liity jäseneksi
 subtitle: Sotilasarvosta, asepalveluksesta tai haalareiden väristä riippumatta.
+# Pieni otsikko sivun nimen yläpuolella.
+eyebrow: Jäsenyys
 image: propaganda.jpg
 
 join_link: https://maanpuolustusrekisteri.fi/verkkolomakkeet/Jasenhakemus/Yhdistys?organisaatio=15458835
 membership_fee: 23
 rul_plus: 25
 reminder: Valitse yhdistykseksi Lappeenrannan Teekkarireserviläiset LATERES RY!
+
+# Hintalaatikon tekstit. Summat tulevat yltä (membership_fee, rul_plus).
+price_box:
+  fee_label: Jäsenmaksu
+  fee_note: vuodessa, maksetaan RUL:lle
+  rul_plus_label: RUL PLUS
+  rul_plus_note: vapaaehtoinen, vaaditaan toiminnallisissa ammunnoissa
+  reminder_label: Muista
+  button: Liity tästä
 
 ---
 

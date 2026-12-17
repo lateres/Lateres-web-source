@@ -11,7 +11,7 @@ const d = page.data;
 ---
 
 <BaseLayout title={d.title} description={d.subtitle} transparent={!!d.image} image={d.image}>
-  <PageHeader title={d.title} subtitle={d.subtitle} image={d.image} eyebrow="Lateres ry" />
+  <PageHeader title={d.title} subtitle={d.subtitle} image={d.image} eyebrow={d.eyebrow} />
 
   <section class="section">
     <div class="wrap">
@@ -26,9 +26,9 @@ const d = page.data;
       <section class="history" id="historia">
         <div class="wrap history__inner">
           <div class="history__intro">
-            <span class="eyebrow">Historia</span>
+            {d.history_eyebrow && <span class="eyebrow">{d.history_eyebrow}</span>}
             <h2>
-              Vuodesta
+              {d.history_title}
               <br />
               <span class="history__year">{d.history[0].year}</span>
             </h2>
@@ -56,7 +56,7 @@ const d = page.data;
           <div class="contact-card card">
             <Logo size={110} />
             <div>
-              <span class="eyebrow">Yhteystiedot</span>
+              {d.contact_eyebrow && <span class="eyebrow">{d.contact_eyebrow}</span>}
               <address>
                 {d.contact.map((r, i) => (i === 0 ? <strong>{r}</strong> : <span><Linkify text={r} /></span>))}
               </address>

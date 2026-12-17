@@ -1,8 +1,14 @@
 ---
 title: Tietosuojaseloste
 subtitle: Miten henkilötietoja käsitellään osoitteessa lateres.fi
-# Näytetäänkö sivun lopussa YouTube-suostumuksen asetukset.
-youtube_settings: true
+# YouTube-suostumuksen asetukset sivun lopussa. Poista koko kohta, jos laatikkoa ei haluta.
+youtube_consent:
+  title: YouTube-videoiden suostumus
+  granted: Olet antanut suostumuksen YouTube-videoiden näyttämiseen tällä sivustolla.
+  denied: Et ole antanut suostumusta. Videot näytetään paikanvaraajana, eikä selaimesi ota yhteyttä Googleen.
+  withdraw_button: Peruuta suostumus
+  allow_button: Salli YouTube-videot
+  no_javascript: Suostumuksen hallinta vaatii JavaScriptin.
 ---
 
 Tämä seloste kuvaa, miten henkilötietoja käsitellään osoitteessa lateres.fi. Seloste

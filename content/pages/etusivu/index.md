@@ -3,6 +3,16 @@ title: Lateres ry
 subtitle: Lappeenrannan Teekkarireserviläiset
 image: immolaLevee.jpg
 
+# Napit ison kuvan päällä. Ensimmäinen on keltainen, muut läpinäkyviä.
+hero_buttons:
+  - name: Liity jäseneksi
+    url: /liity
+  - name: Mitä teemme?
+    url: /toiminta
+
+# Pieni otsikko esittelytekstin yläpuolella.
+about_eyebrow: Meistä
+
 stats:
   - value: 300
     suffix: "+"
@@ -25,6 +35,21 @@ carousel:
 # YouTube-video. Jätä tyhjäksi, jos videota ei haluta.
 video: https://www.youtube.com/embed/5fQ-Wp2oklQ
 video_title: Lateres toiminnassa
+
+# Toimintakorttien osio. Kortit tulevat content/activities-kansiosta.
+activities_section:
+  eyebrow: Toiminta
+  title: Mitä Lateresissa tehdään
+  # Linkki toimintasivulle korttien alla. Poista, jos linkkiä ei haluta.
+  all_link: Kaikki toiminta
+
+# Keltainen laatikko sivun lopussa. Poista koko kohta, jos laatikkoa ei haluta.
+cta:
+  title: Lähde mukaan toimintaan
+  text: Jäseneksi voi liittyä sotilasarvosta, asepalveluksesta tai haalarin väristä riippumatta.
+  button:
+    name: Näin liityt
+    url: /liity
 ---
 
 ## Tervetuloa Lappeenrannan Teekkarireserviläisten kotisivuille!

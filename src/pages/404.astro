@@ -1,16 +1,19 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getEntry } from 'astro:content';
 import Logo from '../components/Logo.astro';
+
+const d = (await getEntry('notFound', 'index'))!.data;
 ---
 
-<BaseLayout title="Sivua ei löytynyt" noindex>
+<BaseLayout title={d.title} noindex>
   <section class="section lost">
     <div class="wrap">
       <Logo size={180} spinning class="lost__logo" />
       <p class="lost__code">404</p>
-      <h1>Eksyit maastoon</h1>
-      <p class="lead">Etsimääsi sivua ei löytynyt. Palaa kokoontumispaikalle ja suunnista uudelleen.</p>
-      <a class="btn btn--primary" href="/">Takaisin etusivulle <span class="arrow" aria-hidden="true">→</span></a>
+      <h1>{d.heading}</h1>
+      <p class="lead">{d.text}</p>
+      <a class="btn btn--primary" href={d.button.url}>{d.button.name} <span class="arrow" aria-hidden="true">→</span></a>
     </div>
   </section>
 </BaseLayout>

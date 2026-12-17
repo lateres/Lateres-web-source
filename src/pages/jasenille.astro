@@ -11,7 +11,7 @@ const settings = await getSettings();
 ---
 
 <BaseLayout title={d.title} description={d.subtitle} transparent={!!d.image} image={d.image}>
-  <PageHeader title={d.title} subtitle={d.subtitle} image={d.image} eyebrow="Ohjeet">
+  <PageHeader title={d.title} subtitle={d.subtitle} image={d.image} eyebrow={d.eyebrow}>
     {
       d.quick_links.length > 0 && (
         <ul class="quick-links">

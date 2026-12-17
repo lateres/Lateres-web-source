@@ -6,10 +6,11 @@ import PageHeader from '../components/PageHeader.astro';
 const page = (await getEntry('join', 'index'))!;
 const { Content } = await render(page);
 const d = page.data;
+const p = d.price_box;
 ---
 
 <BaseLayout title={d.title} description={d.subtitle} transparent={!!d.image} image={d.image}>
-  <PageHeader title={d.title} subtitle={d.subtitle} image={d.image} eyebrow="Jäsenyys" />
+  <PageHeader title={d.title} subtitle={d.subtitle} image={d.image} eyebrow={d.eyebrow} />
 
   <section class="section section--alt">
     <div class="wrap layout">
@@ -20,20 +21,20 @@ const d = page.data;
       <aside class="price">
         <dl class="price__facts">
           <div class="price__fact">
-            <dt>Jäsenmaksu</dt>
-            <dd><span class="price__amount">{d.membership_fee} €</span><br />vuodessa, maksetaan RUL:lle</dd>
+            <dt>{p.fee_label}</dt>
+            <dd><span class="price__amount">{d.membership_fee} €</span><br />{p.fee_note}</dd>
           </div>
           <div class="price__fact">
-            <dt>RUL PLUS</dt>
-            <dd>+ {d.rul_plus} €, vapaaehtoinen, vaaditaan toiminnallisissa ammunnoissa</dd>
+            <dt>{p.rul_plus_label}</dt>
+            <dd>+ {d.rul_plus} €, {p.rul_plus_note}</dd>
           </div>
           <div class="price__fact">
-            <dt>Muista</dt>
+            <dt>{p.reminder_label}</dt>
             <dd><strong>{d.reminder}</strong></dd>
           </div>
         </dl>
         <a class="btn btn--join price__button" href={d.join_link} target="_blank" rel="noopener">
-          Liity tästä <span class="arrow" aria-hidden="true">→</span>
+          {p.button} <span class="arrow" aria-hidden="true">→</span>
         </a>
       </aside>
     </div>

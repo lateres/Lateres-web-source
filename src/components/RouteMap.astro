@@ -17,6 +17,7 @@ interface Props {
   id: string;
   data: any;
   settings: {
+    eyebrow?: string;
     title: string;
     start: Place;
     via: Place[];
@@ -73,7 +74,7 @@ const nearBox = boxAround([...made.slice(1).map((p) => p.xy), ...busStops.map((m
 
 <section class="re section" data-route-brief data-duration={duration}>
   <div class="wrap">
-    <span class="eyebrow">Sijainti</span>
+    {settings.eyebrow && <span class="eyebrow">{settings.eyebrow}</span>}
     <h2>{title}</h2>
 
     <div class="re__frame">

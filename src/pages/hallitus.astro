@@ -10,7 +10,7 @@ const board = [...d.board.filter((h) => h.leader), ...d.board.filter((h) => !h.l
 ---
 
 <BaseLayout title={d.title} description={d.subtitle} transparent={!!d.image} image={d.image}>
-  <PageHeader title={d.title} subtitle={d.subtitle} image={d.image} eyebrow="Yhdistyksen hallitus" />
+  <PageHeader title={d.title} subtitle={d.subtitle} image={d.image} eyebrow={d.eyebrow} />
 
   <section class="section">
     <div class="wrap">
@@ -31,7 +31,7 @@ const board = [...d.board.filter((h) => h.leader), ...d.board.filter((h) => !h.l
     d.sections.length > 0 && (
       <section class="section section--alt">
         <div class="wrap">
-          <span class="eyebrow">Jaokset</span>
+          {d.sections_eyebrow && <span class="eyebrow">{d.sections_eyebrow}</span>}
           <h2>{d.sections_title}</h2>
           <div class="sections">
             {d.sections.map((j) => (

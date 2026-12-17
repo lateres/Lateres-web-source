@@ -12,7 +12,7 @@ const activities = await getActivities();
 ---
 
 <BaseLayout title={d.title} description={d.subtitle} transparent={!!d.image} image={d.image}>
-  <PageHeader title={d.title} subtitle={d.subtitle} image={d.image} eyebrow="Lateresin toiminta" />
+  <PageHeader title={d.title} subtitle={d.subtitle} image={d.image} eyebrow={d.eyebrow} />
 
   <section class="section section--tight">
     <div class="wrap">
@@ -68,8 +68,8 @@ const activities = await getActivities();
     d.other_activities.length > 0 && (
       <section class="section section--alt">
         <div class="wrap">
-          <span class="eyebrow">Ja paljon muuta</span>
-          <h2>Muuta toimintaa</h2>
+          {d.other_activities_eyebrow && <span class="eyebrow">{d.other_activities_eyebrow}</span>}
+          {d.other_activities_title && <h2>{d.other_activities_title}</h2>}
           <ul class="other-activities">
             {d.other_activities.map((m) => (
               <li class="card">

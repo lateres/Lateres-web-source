@@ -1,6 +1,8 @@
 ---
 title: Jäsenille
 subtitle: Tärkeät ohjeet ja tiedot, jotka liittyvät jäsenyyteesi.
+# Pieni otsikko sivun nimen yläpuolella.
+eyebrow: Ohjeet
 image: jasenet.jpg
 
 # Pikalinkit sivun yläosassa.

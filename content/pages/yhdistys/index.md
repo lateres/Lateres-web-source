@@ -1,7 +1,13 @@
 ---
 title: Yhdistys
 subtitle: Lappeenrannan Teekkarireserviläiset ry vuodesta 1979
+# Pieni otsikko sivun nimen yläpuolella.
+eyebrow: Lateres ry
 image: taulut.jpg
+
+# Historia-osion otsikot. Otsikon perään tulee aikajanan ensimmäinen vuosi.
+history_eyebrow: Historia
+history_title: Vuodesta
 
 # Historia-osion lyhyt esittely aikajanan vieressä.
 history_intro: "Teekkariupseereista LaTeResiksi. Sama ajatus alusta asti: tapahtumia kaikille opiskelijoille, ei pelkästään upseereille."
@@ -25,6 +31,7 @@ history:
     text: LaTeResissa yli 300 jäsentä.
 
 # Yhteystiedot sivun lopussa. Jokainen rivi omalle rivilleen.
+contact_eyebrow: Yhteystiedot
 contact:
   - Lappeenrannan Teekkarireserviläiset ry
   - hallitus@lateres.fi

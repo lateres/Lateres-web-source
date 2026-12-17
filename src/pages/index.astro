@@ -24,10 +24,21 @@ const activities = await getActivities();
       <div>
         <p class="hero__eyebrow">{d.subtitle}</p>
         <h1 class="hero__title">{d.title}</h1>
-        <div class="hero__actions">
-          <a class="btn btn--join" href="/liity">Liity jäseneksi <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn btn--ghost" href="/toiminta">Mitä teemme?</a>
-        </div>
+        {
+          d.hero_buttons.length > 0 && (
+            <div class="hero__actions">
+              {d.hero_buttons.map((b, i) =>
+                i === 0 ? (
+                  <a class="btn btn--join" href={b.url}>
+                    {b.name} <span class="arrow" aria-hidden="true">→</span>
+                  </a>
+                ) : (
+                  <a class="btn btn--ghost" href={b.url}>{b.name}</a>
+                ),
+              )}
+            </div>
+          )
+        }
       </div>
     </div>
     <a class="hero__down" href="#welcome" aria-label="Vieritä alas">
@@ -38,7 +49,7 @@ const activities = await getActivities();
   <section class="section welcome" id="welcome">
     <div class="wrap welcome__grid">
       <div class="prose" data-reveal>
-        <span class="eyebrow">Meistä</span>
+        {d.about_eyebrow && <span class="eyebrow">{d.about_eyebrow}</span>}
         <Content />
       </div>
       <aside class="welcome__stats" data-reveal>
@@ -50,8 +61,8 @@ const activities = await getActivities();
   <section class="section section--alt">
     <div class="wrap">
       <div class="section-heading" data-reveal>
-        <span class="eyebrow">Toiminta</span>
-        <h2>Mitä Lateresissa tehdään</h2>
+        {d.activities_section.eyebrow && <span class="eyebrow">{d.activities_section.eyebrow}</span>}
+        <h2>{d.activities_section.title}</h2>
       </div>
       <Scroller label="Toimintamuodot">
         {
@@ -69,7 +80,15 @@ const activities = await getActivities();
           ))
         }
       </Scroller>
-      <p class="all-link"><a href="/toiminta">Kaikki toiminta <span aria-hidden="true">→</span></a></p>
+      {
+        d.activities_section.all_link && (
+          <p class="all-link">
+            <a href="/toiminta">
+              {d.activities_section.all_link} <span aria-hidden="true">→</span>
+            </a>
+          </p>
+        )
+      }
     </div>
   </section>
 
@@ -94,16 +113,24 @@ const activities = await getActivities();
     )
   }
 
-  <section class="cta">
-    <div class="wrap cta__inner" data-reveal>
-      <Logo size={120} decorative spinning class="cta__logo" />
-      <div>
-        <h2>Lähde mukaan toimintaan</h2>
-        <p>Jäseneksi voi liittyä sotilasarvosta, asepalveluksesta tai haalarin väristä riippumatta.</p>
-      </div>
-      <a class="btn btn--join" href="/liity">Näin liityt <span class="arrow" aria-hidden="true">→</span></a>
-    </div>
-  </section>
+  {
+    d.cta && (
+      <section class="cta">
+        <div class="wrap cta__inner" data-reveal>
+          <Logo size={120} decorative spinning class="cta__logo" />
+          <div>
+            <h2>{d.cta.title}</h2>
+            {d.cta.text && <p>{d.cta.text}</p>}
+          </div>
+          {d.cta.button && (
+            <a class="btn btn--join" href={d.cta.button.url}>
+              {d.cta.button.name} <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          )}
+        </div>
+      </section>
+    )
+  }
 </BaseLayout>
 
 <style>

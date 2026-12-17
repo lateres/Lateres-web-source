@@ -6,33 +6,34 @@ import PageHeader from '../components/PageHeader.astro';
 const page = (await getEntry('privacy', 'index'))!;
 const { Content } = await render(page);
 const d = page.data;
+const yt = d.youtube_consent;
 ---
 
 <BaseLayout title={d.title} description={d.subtitle} transparent={!!d.image} image={d.image}>
-  <PageHeader title={d.title} subtitle={d.subtitle} image={d.image} />
+  <PageHeader title={d.title} subtitle={d.subtitle} image={d.image} eyebrow={d.eyebrow} />
 
   <section class="section">
     <div class="wrap privacy">
       <div class="prose policy"><Content /></div>
 
       {
-        d.youtube_settings && (
+        yt && (
           <aside class="consent card" id="youtube-asetukset">
-            <h2>YouTube-videoiden suostumus</h2>
+            <h2>{yt.title}</h2>
             <p data-yt-when="granted" hidden>
-              Olet antanut suostumuksen YouTube-videoiden näyttämiseen tällä sivustolla.
+              {yt.granted}
             </p>
             <p data-yt-when="denied undecided" hidden>
-              Et ole antanut suostumusta. Videot näytetään paikanvaraajana, eikä selaimesi ota yhteyttä Googleen.
+              {yt.denied}
             </p>
             <button type="button" class="btn btn--ghost" data-yt-deny data-yt-when="granted" hidden>
-              Peruuta suostumus
+              {yt.withdraw_button}
             </button>
             <button type="button" class="btn btn--primary" data-yt-allow data-yt-when="denied undecided" hidden>
-              Salli YouTube-videot
+              {yt.allow_button}
             </button>
             <noscript>
-              <p>Suostumuksen hallinta vaatii JavaScriptin.</p>
+              <p>{yt.no_javascript}</p>
             </noscript>
           </aside>
         )
