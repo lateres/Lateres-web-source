@@ -40,7 +40,7 @@ const rows = [items, [...items].reverse()];
                   data-alt={k.alt}
                   data-caption={k.caption ?? ''}
                 >
-                  <Image src={k.image} alt={k.alt} height={200} />
+                  <Image src={k.image} alt={k.alt} height={200} densities={[1, 2]} />
                 </button>
                 {k.caption && <span>{k.caption}</span>}
               </li>
