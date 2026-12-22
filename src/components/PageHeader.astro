@@ -16,7 +16,7 @@ const { title, subtitle, image, eyebrow } = Astro.props;
 {
   image ? (
     <header class="page-header page-header--image">
-      <Image src={image} alt="" widths={[640, 1200, 1800]} sizes="100vw" class="page-header__bg" loading="eager" fetchpriority="high" />
+      <Image src={image} alt="" widths={[640, 828, 1200, 1800]} sizes="100vw" class="page-header__bg" loading="eager" fetchpriority="high" />
       <div class="page-header__shade" />
       <div class="wrap page-header__inner">
         {eyebrow && <span class="eyebrow">{eyebrow}</span>}

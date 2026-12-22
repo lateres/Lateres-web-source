@@ -16,7 +16,7 @@ const { images, label = 'Kuvagalleria' } = Astro.props;
       {
         images.map((k, i) => (
           <figure class="carousel__slide" aria-label={`${i + 1} / ${images.length}`}>
-            <Image src={k.image} alt={k.alt ?? k.caption ?? ''} widths={[640, 1100, 1600]} sizes="(max-width: 1160px) 100vw, 1100px" />
+            <Image src={k.image} alt={k.alt ?? k.caption ?? ''} widths={[640, 828, 1100, 1600]} sizes="(max-width: 1160px) 100vw, 1100px" />
             {k.caption && <figcaption>{k.caption}</figcaption>}
           </figure>
         ))
