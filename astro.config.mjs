@@ -12,7 +12,8 @@ export default defineConfig({
   // Pages are built as "yhdistys.html" instead of "yhdistys/index.html". Cloudflare then serves
   // them at /yhdistys directly, matching the links, instead of redirecting to /yhdistys/.
   trailingSlash: 'never',
-  build: { format: 'file' },
+  // CSS is put straight into each page, so the page can appear without waiting for a CSS file
+  build: { format: 'file', inlineStylesheets: 'always' },
   integrations: [sitemap()],
   // Images in Markdown posts get a srcset (640–1200px) instead of one full-size file
   image: { layout: 'constrained' },
