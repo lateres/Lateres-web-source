@@ -6,7 +6,7 @@ image: 2024-RMY-Kesaoperaatio-04748.jpg
 tags: ["Kesäoperaatio"]
 ---
 
-### Kesäoperaatio 2024 1. päivä
+## Kesäoperaatio 2024 1. päivä
 **9.8.2024**<br> 
 Oli perjantai 9. elokuuta ja istuskelin LUT Buffassa syömässä. Kello näytti puolta päivää ja mietiskelin että mitähän tarviin mukaan lateresin kesäpäiville. Muistellessa edellistä vuotta pöytäseuran kanssa, tulin(tirsk) päätökseen että parasta varautua keskiverto maailmanloppuun. Tarvitsisin mukaan taisteluvarusteet ampumaradalle ja läjän tykkejä joilla kisata. Toki majoitus tulisi olemaan mökillä mallia improvisoitu niin makuupussi ja alusta ovat ehdottomat. Tärkeimpänä kuitenkin oli saada reissulle mukaan jokin ajopeli, sillä tulisimme ajamaan viikonlopun aikana ristiin rastiin pitkin etelä-savoa. 
 

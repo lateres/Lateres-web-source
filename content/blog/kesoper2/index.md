@@ -6,7 +6,7 @@ image: kesaoperaatio2024.jpg
 tags: ["Kesäoperaatio"]
 ---
 
-### Kesäoperaatio 2024 2. päivä
+## Kesäoperaatio 2024 2. päivä
 **10.8.2024**<br> 
 Olin edellisenä iltana päättänyt mennä nukkumaan piharakennuksen sijasta hpa:n lattialle. En oikeen syttynyt ideasta nukkua muiden taistelukaasuissa. Tämä osoittautui yllättävän kelvolliseksi päätökseksi. Yö oli lämmin ja sain pedattua itselleni naamioverkkojen väliin sellaisen punkans mikä helli lähes aatelista upseerin selkääni. Heräsin aamulla siihen miten linnut lauloivat ja elämä hymyili(toistaiseksi).
 
