@@ -14,6 +14,8 @@ export default defineConfig({
   trailingSlash: 'never',
   build: { format: 'file' },
   integrations: [sitemap()],
+  // Images in Markdown posts get a srcset (640–1200px) instead of one full-size file
+  image: { layout: 'constrained' },
   // Content-Security-Policy: Astro adds it to every page as a <meta> tag, with hashes of the
   // page's own inline scripts and styles. Only works in `build` / `preview`, not `npm run dev`.
   // The other security headers are in public/_headers.
