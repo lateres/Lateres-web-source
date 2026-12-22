@@ -112,7 +112,7 @@ const shareImage = share && new URL(share.src, Astro.site).href;
     <footer class="footer">
       <div class="wrap footer__top">
         <div class="footer__brand">
-          <Logo size={96} />
+          <Logo size={96} lazy />
           <div>
             <p class="footer__name">{a.full_name}</p>
             <p class="footer__text">{a.footer}</p>

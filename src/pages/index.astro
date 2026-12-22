@@ -117,7 +117,7 @@ const activities = await getActivities();
     d.cta && (
       <section class="cta">
         <div class="wrap cta__inner" data-reveal>
-          <Logo size={120} decorative spinning class="cta__logo" />
+          <Logo size={120} decorative spinning lazy class="cta__logo" />
           <div>
             <h2>{d.cta.title}</h2>
             {d.cta.text && <p>{d.cta.text}</p>}
