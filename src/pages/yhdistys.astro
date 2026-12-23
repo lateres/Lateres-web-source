@@ -175,7 +175,7 @@ const d = page.data;
   /* The red line fills and items rise in as you scroll (browsers that support it).
      Written as separate properties on purpose: with the `animation` shorthand, the
      production CSS minifier merges animation-timeline into it ("animation: ... view()"),
-     which browsers do not support yet, so the effect only worked in `npm run dev`. */
+     which browsers do not support, and the effect stops working in the built site. */
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
       .timeline__fill {

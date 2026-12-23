@@ -414,7 +414,7 @@ const shareImage = share && new URL(share.src, Astro.site).href;
       background: var(--bg);
       color: var(--text);
       border-bottom: 1px solid var(--border);
-      /* Quick, and all items appear together (no one-by-one delay) */
+      /* The whole menu fades and slides in as one */
       transition:
         opacity 0.15s ease,
         transform 0.15s ease,

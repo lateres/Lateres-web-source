@@ -193,7 +193,7 @@ p {
   transform: translateX(4px);
 }
 
-/* Join buttons: red, shape and font of the old site's liity card button */
+/* Join buttons: solid red, wider than .btn, in the body font instead of the heading font */
 .btn--join {
   justify-content: center;
   gap: 12px;
