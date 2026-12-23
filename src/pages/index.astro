@@ -21,7 +21,7 @@ const activities = await getActivities();
     {d.image && <Image src={d.image} alt="" widths={[800, 1400, 2000]} sizes="100vw" class="hero__image" loading="eager" fetchpriority="high" />}
     <div class="hero__shade"></div>
     <div class="wrap hero__inner">
-      <Logo size={240} class="hero__logo" />
+      <Logo size={240} layered class="hero__logo" />
       <div>
         <p class="hero__eyebrow">{d.subtitle}</p>
         <h1 class="hero__title">{d.title}</h1>
@@ -117,6 +117,17 @@ const activities = await getActivities();
   {d.cta && <JoinBand {...d.cta} />}
 </BaseLayout>
 
+<script>
+  // Every click on the banner logo turns its gear one tooth further (12 teeth = 30°)
+  const logo = document.querySelector<HTMLElement>('.hero__logo');
+  const gear = logo?.querySelector<HTMLElement>('.logo__gear');
+  let teeth = 0;
+  logo?.addEventListener('click', () => {
+    teeth += 1;
+    if (gear) gear.style.transform = `rotate(${teeth * 30}deg)`;
+  });
+</script>
+
 <style>
   /* ---------- Hero ---------- */
   .hero {
@@ -152,12 +163,20 @@ const activities = await getActivities();
     gap: clamp(24px, 5vw, 64px);
     padding-block: 120px 100px;
   }
+  /* !important: the size follows the screen instead of the fixed size Logo.astro sets inline */
   .hero :global(.hero__logo) {
-    width: clamp(140px, 24vw, 280px);
-    height: auto;
+    width: clamp(140px, 24vw, 280px) !important;
+    height: auto !important;
+    aspect-ratio: 1;
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation; /* quick taps turn the gear instead of zooming the page */
+    -webkit-tap-highlight-color: transparent;
     flex-shrink: 0;
     filter: drop-shadow(0 12px 40px rgb(0 0 0 / 0.6));
-    animation: logo-in 0.9s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  }
+  .hero :global(.logo__gear) {
+    transition: transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1);
   }
   .hero__eyebrow {
     margin: 0 0 8px;
@@ -197,12 +216,6 @@ const activities = await getActivities();
   @keyframes slow-zoom {
     from {
       transform: scale(1.12);
-    }
-  }
-  @keyframes logo-in {
-    from {
-      opacity: 0;
-      transform: scale(0.7) rotate(-14deg);
     }
   }
   @keyframes bounce {

@@ -6,7 +6,7 @@ import logoFace from '../assets/logo-face.svg';
 /*
   spinning: only the black gear turns continuously, the text and centre stay still.
   layered:  the gear (.logo__gear) and the rest of the logo are two stacked images,
-            so the gear can be turned with CSS, e.g. on hover.
+            so the gear can be turned on its own, e.g. on hover or click.
   lazy:     load only when scrolled near, for logos further down the page.
 */
 interface Props { size?: number; class?: string; decorative?: boolean; spinning?: boolean; layered?: boolean; lazy?: boolean }
