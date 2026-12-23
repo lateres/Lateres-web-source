@@ -78,6 +78,7 @@ where: ""
 # carousel = kuvakaruselli, patches = liukuvat haalarimerkit
 gallery_style: carousel
 gallery: []
+# Kun lisäät kuvia, poista yltä [] ja alta risuaidat (#).
 #  - image: kuva1.jpg
 #  - image: kuva2.jpg
 # Punaisen liittymislaatikon omat tekstit. Ilman tätä käytetään toimintasivun tekstejä.

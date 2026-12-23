@@ -16,7 +16,7 @@ gallery:
   - image: Bunu4.jpg
     alt: Jäseniä istumassa pöydän ääressä bunkkerin kerhohuoneessa
 
-# Reittikartta sivun lopussa: reitti yliopistolta Bunulle piirtyy, kun kartta tulee näkyviin.
+# Reittikartta tekstin jälkeen: reitti yliopistolta Bunulle piirtyy, kun kartta tulee näkyviin.
 map:
   eyebrow: Sijainti
   title: Näin löydät Bunulle
@@ -49,7 +49,7 @@ map:
   marker: dot
   # Kun marker on logo: kuva tässä kansiossa. Ilman tätä käytetään yhdistyksen logoa.
   # logo: bunu.png
-  # Merkin koko kartalla pikseleinä
+  # Logon koko kartalla pikseleinä (piste on noin 40 % tästä)
   logo_size: 26
 
 # Punaisen liittymislaatikon tekstit sivun lopussa.

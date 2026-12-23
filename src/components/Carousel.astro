@@ -10,7 +10,7 @@ const { images, label = 'Kuvagalleria' } = Astro.props;
 ---
 
 <div class="carousel" data-carousel role="region" aria-roledescription="karuselli" aria-label={label}>
-  <!-- Stage = only the images, so the buttons are centred on them and not on images + dots -->
+  {/* Stage = only the images, so the buttons are centred on them and not on images + dots */}
   <div class="carousel__stage">
     <div class="carousel__viewport" data-viewport tabindex="0">
       {
@@ -167,7 +167,7 @@ const { images, label = 'Kuvagalleria' } = Astro.props;
   .carousel__dots {
     display: flex;
     justify-content: center;
-    margin-top: 8px; /* + the 8 px above the visible dot inside its button = 16 px, as before */
+    margin-top: 8px; /* + the 8 px above the visible dot inside its button = 16 px */
   }
   /* Each dot is a 24×24 px tap target (accessibility minimum); the visible dot is drawn inside it */
   .carousel__dots button {

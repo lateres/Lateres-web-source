@@ -293,7 +293,7 @@ const nearBox = boxAround([...made.slice(1).map((p) => p.xy), ...busStops.map((m
     stroke-width: 5px;
     paint-order: stroke;
   }
-  /* The logo pops a little when the route reaches it */
+  /* The destination marker (dot or logo) pops a little when the route reaches it */
   .re__logo {
     transform-box: fill-box;
     transform-origin: center;
@@ -324,7 +324,7 @@ const nearBox = boxAround([...made.slice(1).map((p) => p.xy), ...busStops.map((m
     stroke-linejoin: round;
   }
 
-  /* Replay button and source */
+  /* Replay and close-up buttons */
   .re__replay,
   .re__zoom {
     position: absolute;
@@ -384,7 +384,7 @@ const nearBox = boxAround([...made.slice(1).map((p) => p.xy), ...busStops.map((m
     color: inherit;
   }
 
-  /* MGRS coordinates under the place names */
+  /* MGRS coordinates under the destination's name */
   .re__pin text.re__mgrs {
     font-family: var(--font-body);
     font-size: 12px;

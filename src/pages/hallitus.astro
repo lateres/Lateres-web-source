@@ -5,7 +5,7 @@ import PageHeader from '../components/PageHeader.astro';
 
 const page = (await getEntry('board', 'index'))!;
 const d = page.data;
-// Leaders first, like in the old version
+// Leaders first, whatever their order in the content file
 const board = [...d.board.filter((h) => h.leader), ...d.board.filter((h) => !h.leader)];
 ---
 

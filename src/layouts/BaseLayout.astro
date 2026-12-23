@@ -10,13 +10,13 @@ import { INLINE_SCRIPT } from '../lib/inline-script.mjs';
 interface Props {
   title: string;
   description?: string;
-  /** Header floats over the page hero (front page only). */
+  /** Header floats over the image at the top of the page (pages with a header image). */
   transparent?: boolean;
   /** Image shown when the page is shared on social media. Defaults to the front page photo. */
   image?: ImageMetadata;
   /** "article" for blog posts, otherwise "website". */
   type?: 'website' | 'article';
-  /** Keep the page out of search engines and the sitemap (e.g. the 404 page). */
+  /** Keep the page out of search engines (e.g. the 404 page). The sitemap is separate: src/lib/sitemap.mjs. */
   noindex?: boolean;
 }
 
@@ -211,7 +211,7 @@ const shareImage = share && new URL(share.src, Astro.site).href;
     color: var(--text);
     border-bottom: 1px solid var(--border);
   }
-  /* Front page: transparent over the hero photo until scrolled */
+  /* Pages with a header image: transparent over the image until scrolled */
   .topbar--transparent {
     --line: rgb(255 255 255 / 0.35);
     --mark: var(--gold);

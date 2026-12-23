@@ -208,8 +208,8 @@ for (const [id, k] of Object.entries(MAPS)) {
     route: d(routePts),
     route_length_m: Math.round(total * metresPerUnit),
     legs: legs.map((i) => +(cumulative[i] / total).toFixed(4)),
-    // The start marker sits exactly where the drawn route begins
     campus_label: campusMain ? { name: k.campus.name, xy: p(campusMain.c).map((v) => +v.toFixed(1)) } : null,
+    // The start marker sits exactly where the drawn route begins
     points: k.route.map((q, i) => ({ name: q.name, destination: !!q.destination, xy: (i === 0 ? routePts[0] : p([q.lat, q.lon])).map((v) => +v.toFixed(1)), lat: q.lat, lon: q.lon })),
     markers: (k.markers ?? []).map((q) => ({ ...q, xy: p([q.lat, q.lon]).map((v) => +v.toFixed(1)) })),
   };

@@ -1,5 +1,5 @@
 // WGS84 latitude/longitude → UTM → MGRS (Military Grid Reference System), used at build
-// time for the route map. Valid for Finland (UTM zones 34–35); the Norway/Svalbard zone
+// time for the route map. Valid for Finland (UTM zones 34–36); the Norway/Svalbard zone
 // exceptions are not handled.
 
 const a = 6378137;

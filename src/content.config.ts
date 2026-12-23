@@ -99,7 +99,7 @@ export const collections = {
         gallery: z.array(z.object({ image: image(ctx.image), caption: z.string().optional(), alt: z.string().optional() })).default([]),
         // Replaces the texts of the join band set in pages/toiminta/index.md. `false` hides the band.
         cta: z.union([z.literal(false), cta.partial()]).optional(),
-        // Route map at the end of the page. The places below are read by `npm run map`, which
+        // Route map after the text. The places below are read by `npm run map`, which
         // calculates the walking route into src/data/maps/<folder name>.json. The build stops
         // if the places here and that file no longer match.
         map: z
@@ -195,7 +195,7 @@ export const collections = {
   blogPage: page('blogi', () => ({})),
 
   privacy: page('tietosuoja', () => ({
-    // YouTube consent box at the end of the page. Leave out to hide the box.
+    // YouTube consent box beside the text (at the end of the page on narrow screens). Leave out to hide the box.
     youtube_consent: z
       .object({
         title: z.string(),

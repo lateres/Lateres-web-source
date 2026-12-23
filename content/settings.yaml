@@ -23,7 +23,7 @@ menu:
   - name: International students
     url: https://www.legioexterna.eu/home
 
-# Keltainen nappi yläpalkin oikeassa reunassa (näkyy myös puhelimella).
+# Keltainen nappi yläpalkin oikeassa reunassa (puhelimella näkyy, kun valikko on auki).
 join_button:
   name: Liity
   url: /liity
