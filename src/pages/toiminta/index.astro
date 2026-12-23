@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { getEntry, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import JoinBand from '../../components/JoinBand.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import { getActivities } from '../../lib/utils';
 
@@ -82,6 +83,8 @@ const activities = await getActivities();
       </section>
     )
   }
+
+  {d.cta && <JoinBand {...d.cta} />}
 </BaseLayout>
 
 <style>

@@ -1,8 +1,9 @@
 ---
 import { Image } from 'astro:assets';
-import { render } from 'astro:content';
+import { getEntry, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Carousel from '../../components/Carousel.astro';
+import JoinBand from '../../components/JoinBand.astro';
 import Patches from '../../components/Patches.astro';
 import RouteMap from '../../components/RouteMap.astro';
 import { getActivities } from '../../lib/utils';
@@ -18,6 +19,9 @@ export async function getStaticPaths() {
 const { t, next } = Astro.props;
 const { Content } = await render(t);
 const d = t.data;
+// The activity's own texts win over the shared ones; `cta: false` hides the band
+const sharedCta = (await getEntry('activitiesPage', 'index'))!.data.cta;
+const cta = d.cta !== false && sharedCta ? { ...sharedCta, ...d.cta } : undefined;
 const maps = import.meta.glob<{ default: any }>('../../data/maps/*.json', { eager: true });
 const mapData = maps[`../../data/maps/${t.id}.json`]?.default;
 ---
@@ -71,6 +75,8 @@ const mapData = maps[`../../data/maps/${t.id}.json`]?.default;
       </section>
     )
   }
+
+  {cta && <JoinBand {...cta} />}
 
   {
     next && next.id !== t.id && (

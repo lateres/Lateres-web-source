@@ -80,6 +80,11 @@ gallery_style: carousel
 gallery: []
 #  - image: kuva1.jpg
 #  - image: kuva2.jpg
+# Punaisen liittymislaatikon omat tekstit. Ilman tätä käytetään toimintasivun tekstejä.
+# Laatikon saa pois kirjoittamalla cta: false
+#cta:
+#  title: Kiinnostuitko?
+#  text: Liity mukaan!
 ---
 
 Kirjoita teksti tähän.

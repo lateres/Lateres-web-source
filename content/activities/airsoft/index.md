@@ -13,6 +13,11 @@ gallery:
     alt: Kaksi airsoft-pelaajaa suojalaseissa ja kuulosuojaimissa etenee aseet valmiina sisätiloissa
   - image: Kuva3.jpeg
     alt: Kaksi maastokuvioisiin pukeutunutta airsoft-pelaajaa tähtää käytävällä
+
+# Punaisen liittymislaatikon tekstit sivun lopussa.
+cta:
+  title: "Lähde mukaan peleihin!"
+  text: "Lainavälineitä löytyy, joten omaa asetta ei tarvita."
 ---
 
 Lateres järjestää jäsenistölleen satunnaisesti airsoftia. Pelejä pyritään järjestämään ainakin parin

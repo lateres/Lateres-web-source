@@ -20,6 +20,9 @@ const image = (img: SchemaContext['image']) =>
 
 const link = z.object({ name: z.string(), url: z.string() });
 
+/** Red call-to-action band at the end of a page. */
+const cta = z.object({ title: z.string(), text: z.string().optional(), button: link.optional() });
+
 /** A place on a route map, in decimal degrees (e.g. 61.05918). */
 const place = z.object({
   name: z.string(),
@@ -94,6 +97,8 @@ export const collections = {
         where: z.string().optional(),
         gallery_style: z.enum(['carousel', 'patches']).default('carousel'),
         gallery: z.array(z.object({ image: image(ctx.image), caption: z.string().optional(), alt: z.string().optional() })).default([]),
+        // Replaces the texts of the join band set in pages/toiminta/index.md. `false` hides the band.
+        cta: z.union([z.literal(false), cta.partial()]).optional(),
         // Route map at the end of the page. The places below are read by `npm run map`, which
         // calculates the walking route into src/data/maps/<folder name>.json. The build stops
         // if the places here and that file no longer match.
@@ -125,7 +130,7 @@ export const collections = {
       title: z.string(),
       all_link: z.string().optional(),
     }),
-    cta: z.object({ title: z.string(), text: z.string().optional(), button: link.optional() }).optional(),
+    cta: cta.optional(),
   })),
 
   association: page('yhdistys', () => ({
@@ -143,6 +148,8 @@ export const collections = {
     other_activities_eyebrow: z.string().optional(),
     other_activities_title: z.string().optional(),
     other_activities: z.array(z.object({ title: z.string(), text: z.string() })).default([]),
+    // Also the default band for the individual activity pages
+    cta: cta.optional(),
   })),
 
   join: page('liity', () => ({

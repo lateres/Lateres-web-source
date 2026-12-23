@@ -19,6 +19,11 @@ gallery:
     alt: Ampuja suorittaa harjoitusta ampumaradalla, ja ammunnanjohtaja seuraa vieressä ajanottolaite kädessä
   - image: Kuva5.jpeg
     alt: Ampujia ja toimihenkilöitä taulujen luona ulkoampumaradalla
+
+# Punaisen liittymislaatikon tekstit sivun lopussa.
+cta:
+  title: "Kiinnostuitko ammunnasta?"
+  text: "Et tarvitse aiempaa kokemusta tai omaa kalustoa."
 ---
 
 LaTeRes järjestää viikoittain ammuntoja sekä uusille että kokeneemmille ampujille. Järjestämämme ammunnat ovat kaikki [SRA](https://resul.fi/sra/) (sovellettu reserviläisammunta) pohjaisia. Järjestämme vuoroviikoin perusammuntoja, joissa keskitytään ammunnan perusteisiin, ja toiminnallisia ammuntoja, joissa ammuntaan otetaan mukaan liikettä. Toiminnallisiin ammuntoihin osallistujalta vaadimme [RUL PLUS](https://www.rul.fi/jasenille/rul-plus/) -jäsenyyden tai muun vastaavan ampumavakuutuksen. Ammunnat on yleensä räätälöity siten, että tehtävät harjoitteet vaihtelevat ampujan osaamistason mukaan.

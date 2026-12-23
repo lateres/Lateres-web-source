@@ -35,6 +35,9 @@ gallery:
     caption: "Traktori Prikaati"
   - image: images/Tuntematon_Fuksi.png
     caption: "Tuntematon Fuksi"
+
+# Ei liittymislaatikkoa tälle sivulle.
+cta: false
 ---
 
 LaTeRes myy haalarimerkkejään mm. erilaisissa opiskelijatapahtumissa. Meidän kovat myyntitykit voit myös löytää esimerkiksi G baarin sykkeestä tai Vierulan lenkkisaunoista.

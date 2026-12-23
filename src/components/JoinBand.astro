@@ -1,0 +1,88 @@
+---
+import Logo from './Logo.astro';
+/* Red call-to-action band at the end of a page. The texts come from the `cta` field in /content. */
+interface Props { title: string; text?: string; button?: { name: string; url: string } }
+const { title, text, button } = Astro.props;
+---
+
+<section class="cta">
+  <div class="wrap cta__inner" data-reveal>
+    <Logo size={120} decorative spinning lazy class="cta__logo" />
+    <div>
+      <h2>{title}</h2>
+      {text && <p>{text}</p>}
+    </div>
+    {
+      button && (
+        <a class="btn btn--join" href={button.url}>
+          {button.name} <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .cta {
+    /* Fixed brand red so the band keeps its punch */
+    --cta-red: #c8102e;
+    background: var(--cta-red);
+    color: #fff;
+    padding-block: 48px;
+    overflow: hidden;
+  }
+  .cta__inner {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+  .cta h2 {
+    margin: 0 0 4px;
+  }
+  .cta p {
+    margin: 0;
+    opacity: 0.9;
+  }
+  /* Same join button, but fixed colours and a dark hover,
+     since a red hover would disappear into the red band */
+  .cta .btn {
+    margin-left: auto;
+    flex-shrink: 0;
+    background: #fff;
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+  .cta .btn .arrow {
+    color: var(--cta-red);
+  }
+  .cta .btn:hover,
+  .cta .btn:focus-visible {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+  .cta .btn:hover .arrow,
+  .cta .btn:focus-visible .arrow {
+    color: #fff;
+  }
+  .cta .btn:focus-visible {
+    outline-color: #fff;
+  }
+  /* Only the gear spins; the animation is inside logo-gear-spin.svg */
+  .cta :global(.cta__logo) {
+    flex-shrink: 0;
+  }
+  @media (max-width: 760px) {
+    .cta__inner {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .cta .btn {
+      margin-left: 0;
+    }
+    .cta :global(.cta__logo) {
+      width: 80px;
+      height: 80px;
+    }
+  }
+</style>
