@@ -36,10 +36,13 @@ export default defineConfig({
       // Astro does not hash hand-written is:inline scripts, so the one in BaseLayout is added here
       scriptDirective: { hashes: [INLINE_SCRIPT_HASH] },
       // style="" attributes (logo size, route map positions). They cannot run code.
-      styleDirective: { resources: ["'self'", { resource: "'unsafe-inline'", kind: 'attribute' }] },
+      // Astro adds 'self' to style-src by itself, so it is not listed here.
+      styleDirective: { resources: [{ resource: "'unsafe-inline'", kind: 'attribute' }] },
     },
   },
   markdown: {
+    // No colours in code blocks: the highlighter (Shiki) uses inline styles that the CSP can block
+    syntaxHighlight: false,
     processor: unified({ rehypePlugins: [rehypeSections, rehypeExternalLinks] }),
   },
 });
