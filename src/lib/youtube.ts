@@ -14,6 +14,8 @@ function loadVideos() {
   document.querySelectorAll<HTMLElement>('[data-yt-src]').forEach((el) => {
     if (el.querySelector('iframe')) return;
     const f = document.createElement('iframe');
+    // The player loads only when scrolled near, also for visitors who have already consented
+    f.loading = 'lazy';
     f.src = el.dataset.ytSrc!;
     f.title = el.dataset.ytTitle || 'YouTube-video';
     f.allow = 'accelerometer; encrypted-media; gyroscope; picture-in-picture';
