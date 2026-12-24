@@ -169,15 +169,18 @@ const shareImage = share && new URL(share.src, Astro.site).href;
       update();
       addEventListener('scroll', update, { passive: true });
 
-      // The logo's hover turn is allowed only after the mouse has been somewhere else on the page.
-      // Otherwise clicking the logo would turn it again when the next page opens under the mouse.
-      const brand = document.querySelector<HTMLElement>('[data-brand]');
-      const allowTurn = (e: PointerEvent) => {
-        if (brand?.contains(e.target as Node)) return;
-        brand?.classList.add('can-turn');
-        document.removeEventListener('pointerover', allowTurn);
+      // Clicking the logo opens a page with the mouse already on the logo. The gear is then put in
+      // its turned position without movement (it looks the same), so it does not turn again but
+      // still turns back when the mouse leaves. After that first event its turns are animated.
+      const gear = document.querySelector<HTMLElement>('[data-brand] .logo__gear');
+      const animateGear = () => {
+        if (gear) getComputedStyle(gear).transform; // apply the current position before animating
+        gear?.classList.add('is-animated');
+        document.removeEventListener('pointerover', animateGear);
+        document.removeEventListener('keydown', animateGear);
       };
-      document.addEventListener('pointerover', allowTurn);
+      document.addEventListener('pointerover', animateGear);
+      document.addEventListener('keydown', animateGear);
 
       // Reveal-on-scroll
       const observer = new IntersectionObserver(
@@ -258,15 +261,15 @@ const shareImage = share && new URL(share.src, Astro.site).href;
     color: inherit;
   }
   /* With the mouse over the logo the gear turns by one tooth (12 teeth = 30°), and turns back
-     when the mouse leaves. Clicks and taps do not turn it (see can-turn in the script). */
-  .brand :global(.logo__gear) {
+     when the mouse leaves. Clicks and taps do not turn it (see is-animated in the script). */
+  .brand :global(.logo__gear.is-animated) {
     transition: transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1);
   }
   .brand:focus-visible :global(.logo__gear) {
     transform: rotate(30deg);
   }
   @media (hover: hover) {
-    .brand.can-turn:hover :global(.logo__gear) {
+    .brand:hover :global(.logo__gear) {
       transform: rotate(30deg);
     }
   }
