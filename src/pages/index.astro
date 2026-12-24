@@ -106,7 +106,7 @@ const activities = await getActivities();
   {
     d.video && (
       <section class="section section--tight">
-        <div class="wrap wrap--narrow" data-reveal>
+        <div class="wrap" data-reveal>
           {d.video_title && <h2 class="video-title">{d.video_title}</h2>}
           <YouTube video={d.video} title={d.video_title} />
         </div>

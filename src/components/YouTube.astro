@@ -12,7 +12,9 @@ interface Props {
 const { video, title = 'YouTube-video' } = Astro.props;
 // Accept watch?v=, youtu.be/ and /embed/ links alike
 const id = video.match(/(?:embed\/|v=|youtu\.be\/)([\w-]{6,})/)?.[1] ?? video;
-const src = `https://www.youtube-nocookie.com/embed/${id}`;
+// rel=0: suggested videos only from the same channel. playsinline=1: iPhones play the video
+// inside the page instead of opening it full screen.
+const src = `https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1`;
 const t = (await getSettings()).youtube;
 ---
 
