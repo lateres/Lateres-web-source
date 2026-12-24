@@ -72,7 +72,7 @@ const tallBox = campus ? boxAround([...framed, campus], 70) : box;
 const nearBox = boxAround([...made.slice(1).map((p) => p.xy), ...busStops.map((m: any) => m.xy)], 55);
 ---
 
-<section class="re section" data-route-brief data-duration={duration}>
+<section class="re section section--tight" data-route-brief data-duration={duration}>
   <div class="wrap">
     {settings.eyebrow && <span class="eyebrow">{settings.eyebrow}</span>}
     <h2>{title}</h2>
@@ -239,6 +239,7 @@ const nearBox = boxAround([...made.slice(1).map((p) => p.xy), ...busStops.map((m
     --map-name: #8f8b82;
     --map-building: #e0ddd5;
     --map-campus: #a7a296;
+    padding-top: 0; /* the text above already leaves a gap */
   }
   .re h2 {
     margin: 0 0 28px;

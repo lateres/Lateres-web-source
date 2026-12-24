@@ -95,7 +95,7 @@ const activities = await getActivities();
 
   {
     d.carousel.length > 0 && (
-      <section class="section">
+      <section class:list={['section', { 'carousel-section--joined': d.video }]}>
         <div class="wrap" data-reveal>
           <Carousel images={d.carousel} label="Kuvia toiminnasta" />
         </div>
@@ -340,6 +340,10 @@ const activities = await getActivities();
     }
   }
 
+  /* With a video below, the video section's own padding is the gap between the two */
+  .carousel-section--joined {
+    padding-bottom: 0;
+  }
   .video-title {
     text-align: center;
   }
