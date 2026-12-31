@@ -1,5 +1,5 @@
 ---
-title: Hallitus 2026
+title: Hallitus 2027
 subtitle: Yhteydenotto sähköpostilla hallitus@lateres.fi
 # Pieni otsikko sivun nimen yläpuolella.
 eyebrow: Yhdistyksen hallitus
@@ -7,29 +7,29 @@ image: gang.jpg
 
 # Hallituksen jäsenet. "leader: true" näyttää henkilön isompana ylimmällä rivillä.
 board:
-  - name: Roope Myller
+  - name: Henna Häivälä
     role: Puheenjohtaja
     leader: true
-  - name: Aleksis Päivärinta
+  - name: Onni Eklund
     role: Varapuheenjohtaja
     leader: true
-  - name: Väinö Marttinen
+  - name: Einojuhani Kostiainen
     role: Rahastonhoitaja
   - name: Julius Airas
     role: Sihteeri
-  - name: Einojuhani Kostiainen
+  - name: Otso Suuronen
     role: Tapahtumavastaava
   - name: Lauri Jokinen
     role: Ammuntavastaava
-  - name: Vilho Tanner
+  - name: Väinö Marttinen
     role: Perinnevastaava
-  - name: Manu Heiskanen
-    role: Yhteysvastaava
-  - name: Henna Häivälä
+  - name: Essi Kontio
     role: Viestintävastaava
-  - name: Otso Suuronen
+  - name: Aleksis Päivärinta
     role: Hallituksen jäsen
-  - name: Antti Viinanen
+  - name: Juho Autio
+    role: Hallituksen jäsen
+  - name: Antte Säilä
     role: Hallituksen jäsen
 
 # Jaokset ja toimihenkilöt.
@@ -37,7 +37,7 @@ board:
 #   roles  = henkilöt, joilla on oma tehtävänimike
 #   group  = muut toimihenkilöt yhteisen otsikon alla
 sections_eyebrow: Jaokset
-sections_title: Toimihenkilöt 2026
+sections_title: Toimihenkilöt 2027
 sections:
   - name: Ampumajaos
     lead: { name: Lauri Jokinen, role: Ammuntavastaava }
@@ -45,31 +45,26 @@ sections:
       - { name: Väinö Marttinen, role: Ampuma-asekouluttaja }
     group:
       title: Ampumatoimihenkilöt
-      names: [Roope Myller, Vilho Tanner, Robert Hämäläinen, Tuomas Turpeinen, Niilo Hendolin, Roni-Ahto Järvelä, Hannes Turppo, Hugo Saario]
-  - name: Airsoftjaos
-    lead: { name: Hannes Turppo, role: Airsoftvastaava }
-    group:
-      title: Toimihenkilöt
-      names: [Lauri Köntti, Jenni Arvola]
-  - name: Tapahtumajaos
-    lead: { name: Einojuhani Kostiainen, role: Tapahtumavastaava }
-    group:
-      title: Tapahtumatoimihenkilöt
-      names: [Leevi Westerholm, Iina Marttinen, Jenni Arvola, Lauri Kivinen, Matias Kela, Roni-Ahto Järvelä, Pekka Kaukonen, Essi Kontio, Onni Eklund]
+      names: [Roope Myller, Vilho Tanner, Robert Hämäläinen, Tuomas Turpeinen, Hannes Turppo, Juho Autio, Onni Eklund]
   - name: Viestintäjaos
-    lead: { name: Henna Häivälä, role: Viestintävastaava }
+    lead: { name: Essi Kontio, role: Viestintävastaava }
     roles:
-      - { name: Essi Kontio, role: Somevastaava }
       - { name: Onni Eklund, role: Graafikko }
       - { name: Manu Heiskanen, role: Graafikko/Kuvaaja }
       - { name: Roope Myller, role: Kuvaaja }
+      - { name: Mikael Reijonen, role: Kuvaaja }
       - { name: Henri Ilves, role: www-vastaava }
-  - name: Yhteysjaos
-    lead: { name: Manu Heiskanen, role: Yhteysvastaava }
-    roles:
-      - { name: Lauri Kivinen, role: Etelä-Karjalan Reserviläispiiri }
+  - name: Tapahtumajaos
+    lead: { name: Otso Suuronen, role: Tapahtumavastaava }
+    group:
+      title: Tapahtumatoimihenkilöt
+      names: [Pekka Kaukonen, Aaro Mustonen, Samuel Jussila, Altti Pyykkönen, Juuso Äikäs, Mikael Reijonen]
+  - name: Airsoftjaos
+    lead: { name: Hannes Turppo, role: Airsoftvastaava }
+    group:
+      title: Toimihenkilö
+      names: [Juuso Äikäs]
   - name: Bunkkeri
     roles:
       - { name: Matias Kela, role: Vääpeli }
-      - { name: Lauri Kivinen, role: Päivystäjä }
 ---
