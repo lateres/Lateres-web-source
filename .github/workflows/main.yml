@@ -5,8 +5,8 @@ on:
     branches:
       - "**"
   pull_request:
-  schedule:
-  - cron: '0 22 31 12 *' # 00:00 Jan 1 in Finland (UTC+2)
+# schedule:
+#  - cron: '0 22 31 12 *' # 00:00 Jan 1 in Finland (UTC+2)
 
 jobs:
   deploy:
@@ -29,8 +29,8 @@ jobs:
 
       - name: Deploy
         uses: cloudflare/wrangler-action@v3
-        # if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        if: github.event_name == 'schedule'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        # if: github.event_name == 'schedule'
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
