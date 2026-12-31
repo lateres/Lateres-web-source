@@ -4,22 +4,22 @@ fragment = "hallitus-cards"
 date = "2026-11-07"
 weight = 100
 
-title = "Vuoden 2026 Hallitus"
+title = "Vuoden 2027 Hallitus"
 subtitle= "Yhteydenotto sähköpostilla hallitus(at)lateres.fi"
 
 # lead = true makes the card bigger and puts it on the first row
 [[members]]
-name = "Roope Myller"
+name = "Henna Häivälä"
 role = "Puheenjohtaja"
 lead = true
 
 [[members]]
-name = "Aleksis Päivärinta"
+name = "Onni Eklund"
 role = "Varapuheenjohtaja"
 lead = true
 
 [[members]]
-name = "Väinö Marttinen"
+name = "Einojuhani Kostiainen"
 role = "Rahastonhoitaja"
 
 [[members]]
@@ -27,7 +27,7 @@ name = "Julius Airas"
 role = "Sihteeri"
 
 [[members]]
-name = "Einojuhani Kostiainen"
+name = "Otso Suuronen"
 role = "Tapahtumavastaava"
 
 [[members]]
@@ -35,22 +35,22 @@ name = "Lauri Jokinen"
 role = "Ammuntavastaava"
 
 [[members]]
-name = "Vilho Tanner"
+name = "Väinö Marttinen"
 role = "Perinnevastaava"
 
 [[members]]
-name = "Manu Heiskanen"
-role = "Yhteysvastaava"
-
-[[members]]
-name = "Henna Häivälä"
+name = "Essi Kontio"
 role = "Viestintävastaava"
 
 [[members]]
-name = "Otso Suuronen"
+name = "Aleksis Päivärinta"
 role = "Hallituksen jäsen"
 
 [[members]]
-name = "Antti Viinanen"
+name = "Juho Autio"
+role = "Hallituksen jäsen"
+
+[[members]]
+name = "Antte Säilä"
 role = "Hallituksen jäsen"
 +++
