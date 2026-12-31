@@ -49,10 +49,8 @@ sections:
   - name: Viestintäjaos
     lead: { name: Essi Kontio, role: Viestintävastaava }
     roles:
-      - { name: Onni Eklund, role: Graafikko }
-      - { name: Manu Heiskanen, role: Graafikko/Kuvaaja }
-      - { name: Roope Myller, role: Kuvaaja }
-      - { name: Mikael Reijonen, role: Kuvaaja }
+      - { name: "Onni Eklund, Manu Heiskanen", role: Graafikot }
+      - { name: "Roope Myller, Manu Heiskanen, Mikael Reijonen", role: Kuvaajat }
       - { name: Henri Ilves, role: www-vastaava }
   - name: Tapahtumajaos
     lead: { name: Otso Suuronen, role: Tapahtumavastaava }
